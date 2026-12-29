@@ -7,6 +7,7 @@ namespace CrystalFrost.Assets.Mesh
 {
     /// <summary>
     /// Defines the interface for a mesh manager.
+    /// Defines an interface for a manager that handles mesh assets.
     /// </summary>
     public interface IMeshManager : IDisposable
     {
@@ -21,11 +22,18 @@ namespace CrystalFrost.Assets.Mesh
         /// <param name="primitive">The primitive to which the mesh belongs.</param>
         /// <param name="uuid">The UUID of the mesh to request.</param>
         /// <param name="meshHolder">The game object that will hold the mesh.</param>
+        /// Gets the queue of decoded meshes that are ready for use.
+        /// Requests a mesh asset.
+        /// <param name="gameObject">The GameObject associated with the mesh.</param>
+        /// <param name="primitive">The primitive associated with the mesh.</param>
+        /// <param name="uuid">The UUID of the mesh asset.</param>
+        /// <param name="meshHolder">The GameObject that will hold the mesh.</param>
         void RequestMesh (GameObject gameObject, Primitive primitive, UUID uuid, GameObject meshHolder);
     }
 
     /// <summary>
     /// Manages meshes.
+    /// Manages the entire lifecycle of mesh assets, from requesting and downloading to decoding and caching.
     /// </summary>
     public class MeshManager : IMeshManager
     {
@@ -47,6 +55,12 @@ namespace CrystalFrost.Assets.Mesh
 		/// <param name="downloadWorker">The worker that downloads meshes.</param>
 		/// <param name="decodeWorker">The worker that decodes meshes.</param>
 		/// <param name="meshCache">The mesh cache.</param>
+        /// <param name="logger">The logger for recording messages.</param>
+        /// <param name="readyMeshQueue">The queue for decoded meshes.</param>
+        /// <param name="requestQueue">The queue for mesh requests.</param>
+        /// <param name="downloadWorker">The worker for downloading meshes.</param>
+        /// <param name="decodeWorker">The worker for decoding meshes.</param>
+        /// <param name="meshCache">The worker for caching meshes.</param>
 		public MeshManager(
             ILogger<MeshManager> logger,
             IDecodedMeshQueue readyMeshQueue,
@@ -64,6 +78,13 @@ namespace CrystalFrost.Assets.Mesh
 		}
 
         /// <inheritdoc/>
+        /// <summary>
+        /// Enqueues a request for a mesh asset.
+        /// </summary>
+        /// <param name="gameObject">The GameObject associated with the mesh.</param>
+        /// <param name="primitive">The primitive associated with the mesh.</param>
+        /// <param name="uuid">The UUID of the mesh asset.</param>
+        /// <param name="meshHolder">The GameObject that will hold the mesh.</param>
         public void RequestMesh(GameObject gameObject, Primitive primitive, UUID uuid, GameObject meshHolder)
 		{
 			_log.MeshRequested(uuid);
@@ -78,6 +99,9 @@ namespace CrystalFrost.Assets.Mesh
         }
 
         /// <inheritdoc/>
+        /// <summary>
+        /// Releases all resources used by the <see cref="MeshManager"/> object.
+        /// </summary>
         public void Dispose()
         {
             _meshCache.Dispose();

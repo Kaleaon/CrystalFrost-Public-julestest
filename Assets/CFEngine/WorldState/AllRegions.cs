@@ -33,6 +33,7 @@ namespace CrystalFrost.WorldState
 		/// Initializes a new instance of the <see cref="AllRegions"/> class.
 		/// </summary>
 		/// <param name="log">A logger for logging messages.</param>
+		/// <param name="log">The logger for recording messages.</param>
 		public AllRegions(ILogger<AllRegions> log)
 		{
 			_log = log;

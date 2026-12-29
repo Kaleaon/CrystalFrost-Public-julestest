@@ -8,6 +8,7 @@ namespace CrystalFrost.Assets.Animation
 
 	/// <summary>
 	/// Represents the possible hand poses.
+	/// Defines the possible hand poses for an animation.
 	/// </summary>
 	public enum EHandPose
 	{
@@ -75,6 +76,7 @@ namespace CrystalFrost.Assets.Animation
 
 	/// <summary>
 	/// Provides extension methods for <see cref="EHandPose"/>.
+	/// Provides extension methods for the <see cref="EHandPose"/> enum.
 	/// </summary>
 	public static class EHandPoseExtensions
 	{
@@ -84,6 +86,8 @@ namespace CrystalFrost.Assets.Animation
 		/// <param name="value">The value to convert.</param>
 		/// <returns>The converted <see cref="EHandPose"/>.</returns>
 		/// <exception cref="ArgumentOutOfRangeException">Thrown when the value is not a valid hand pose.</exception>
+		/// Converts a uint to an <see cref="EHandPose"/>.
+		/// <param name="value">The uint value to convert.</param>
 		public static EHandPose FromUInt(uint value)
 		{
 			if (value >= (uint)EHandPose.NumHandPoses)
@@ -202,6 +206,7 @@ namespace CrystalFrost.Assets.Animation
 
 	/// <summary>
 	/// Represents the data for a joint in an animation.
+	/// Represents the animation data for a single joint.
 	/// </summary>
 	public struct AnimationJointData
 	{
@@ -289,6 +294,7 @@ namespace CrystalFrost.Assets.Animation
 
 	/// <summary>
 	/// Represents a decoded animation.
+	/// Represents a decoded animation, including its header, joint data, and constraints.
 	/// </summary>
 	public class DecodedAnimation
 	{

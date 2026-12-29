@@ -26,12 +26,15 @@ namespace OpenMetaverse.Rendering
 		public float[] InverseBindMatrix;
 		/// <summary>
 		/// The alternative inverse bind matrix for the joint.
+		/// The inverse bind matrix of the joint.
+		/// The alternative inverse bind matrix of the joint.
 		/// </summary>
 		public float[] AltInverseBindMatrix;
 		// public int Parent;
 
 		/// <summary>
 		/// The inverse bind matrix as a Unity Matrix4x4.
+		/// Gets the inverse bind matrix as a Unity Matrix4x4.
 		/// </summary>
 		public Matrix4x4 InverseBindMatrixUnity
 		{
@@ -44,6 +47,7 @@ namespace OpenMetaverse.Rendering
 
 		/// <summary>
 		/// The alternative inverse bind matrix as a Unity Matrix4x4.
+		/// Gets the alternative inverse bind matrix as a Unity Matrix4x4.
 		/// </summary>
 		public Matrix4x4 AltInverseBindMatrixUnity
 		{
@@ -73,6 +77,7 @@ namespace OpenMetaverse.Rendering
 		public byte JointIndex { get; }
 		/// <summary>
 		/// The weight of the influence.
+		/// The weight of the joint's influence.
 		/// </summary>
 		public float WeightValue { get; }
 
@@ -81,6 +86,7 @@ namespace OpenMetaverse.Rendering
 		/// </summary>
 		/// <param name="jointIndex">The index of the joint.</param>
 		/// <param name="weightValue">The weight of the influence.</param>
+		/// <param name="weightValue">The weight of the joint's influence.</param>
 		public JointInfluence(byte jointIndex, float weightValue)
 		{
 			JointIndex = jointIndex;
@@ -110,6 +116,10 @@ namespace OpenMetaverse.Rendering
 		public float[] BindShapeMatrix = null;
 		/// <summary>
 		/// The pelvis offset matrix for the mesh.
+		/// A list of joint influences for each vertex in each face.
+		/// A list of faces that make up the mesh.
+		/// The bind shape matrix of the mesh.
+		/// The pelvis offset matrix of the mesh.
 		/// </summary>
 		public float[] PelvisOffsetMatrix = null;
 		/// <summary>
@@ -118,6 +128,7 @@ namespace OpenMetaverse.Rendering
 		public JointInfo[] Joints = null;
 		/// <summary>
 		/// Whether the mesh is skinned.
+		/// A flag indicating whether the mesh is skinned.
 		/// </summary>
 		public bool IsSkinned = false;
 
@@ -128,6 +139,9 @@ namespace OpenMetaverse.Rendering
 		/// <param name="meshAsset">The mesh asset to check.</param>
 		/// <param name="LOD">The level of detail to check.</param>
 		/// <returns>True if the mesh is rigged, false otherwise.</returns>
+		/// Determines whether the specified mesh asset is a rigged mesh.
+		/// <param name="prim">The primitive associated with the mesh.</param>
+		/// <returns>True if the mesh is rigged; otherwise, false.</returns>
 		public static bool IsRiggedMesh(Primitive prim, AssetMesh meshAsset, DetailLevel LOD)
 		{
 			try
@@ -241,18 +255,16 @@ namespace OpenMetaverse.Rendering
 				{
 					default:
 					case DetailLevel.Highest:
+					case DetailLevel.High:
 						facesOSD = MeshData["high_lod"];
 						break;
 
-					case DetailLevel.High:
+					case DetailLevel.Medium:
 						facesOSD = MeshData["medium_lod"];
 						break;
 
-					case DetailLevel.Medium:
-						facesOSD = MeshData["low_lod"];
-						break;
-
 					case DetailLevel.Low:
+					case DetailLevel.Lowest:
 						facesOSD = MeshData["lowest_lod"];
 						break;
 				}

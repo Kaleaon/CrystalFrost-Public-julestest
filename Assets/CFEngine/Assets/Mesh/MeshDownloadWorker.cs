@@ -17,11 +17,13 @@ namespace CrystalFrost.Assets.Mesh
 {
 	/// <summary>
 	/// Defines the interface for a worker that downloads meshes.
+	/// Defines an interface for a background worker that downloads mesh assets.
 	/// </summary>
 	public interface IMeshDownloadWorker : IDisposable { }
 
 	/// <summary>
 	/// A background worker that downloads meshes.
+	/// A background worker that downloads mesh assets from the grid.
 	/// </summary>
 	public class MeshDownloadWorker : BackgroundWorker, IMeshDownloadWorker
 	{
@@ -40,6 +42,12 @@ namespace CrystalFrost.Assets.Mesh
 		/// <param name="downloadedMeshQueue">A queue of downloaded meshes.</param>
 		/// <param name="downloadRequestQueue">A queue of meshes to be downloaded.</param>
 		/// <param name="meshConfig">The configuration for meshes.</param>
+		/// <param name="log">The logger for recording messages.</param>
+		/// <param name="runningIndicator">The provider for shutdown signals.</param>
+		/// <param name="client">The grid client.</param>
+		/// <param name="downloadedMeshQueue">The queue for downloaded meshes to be cached.</param>
+		/// <param name="downloadRequestQueue">The queue for mesh download requests.</param>
+		/// <param name="meshConfig">The mesh configuration.</param>
 		public MeshDownloadWorker(
 			ILogger<MeshDownloadWorker> log,
 			IProvideShutdownSignal runningIndicator,

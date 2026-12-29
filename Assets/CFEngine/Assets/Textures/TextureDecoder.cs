@@ -7,6 +7,7 @@ namespace CrystalFrost.Assets.Textures
 
     /// <summary>
     /// Defines the interface for a texture decoder.
+    /// Defines an interface for decoding texture assets.
     /// </summary>
     public interface ITextureDecoder
     {
@@ -15,6 +16,9 @@ namespace CrystalFrost.Assets.Textures
         /// </summary>
         /// <param name="texture">The texture to decode.</param>
         /// <returns>A decoded texture.</returns>
+        /// Decodes the specified texture asset.
+        /// <param name="texture">The texture asset to decode.</param>
+        /// <returns>A task that represents the asynchronous decode operation. The task result contains the decoded texture.</returns>
         Task<DecodedTexture> Decode(AssetTexture texture);
     }
 

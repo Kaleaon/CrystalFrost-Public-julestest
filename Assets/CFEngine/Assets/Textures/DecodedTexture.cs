@@ -4,6 +4,7 @@ namespace CrystalFrost.Assets.Textures
 {
     /// <summary>
     /// Represents a decoded texture.
+    /// Represents a decoded texture, including its pixel data and metadata.
     /// </summary>
     public class DecodedTexture
     {
@@ -21,6 +22,10 @@ namespace CrystalFrost.Assets.Textures
         public int Width { get; set; }
         /// <summary>
         /// The height of the texture.
+        /// Gets or sets the UUID of the texture.
+        /// Gets or sets the raw pixel data of the texture.
+        /// Gets or sets the width of the texture.
+        /// Gets or sets the height of the texture.
         /// </summary>
         public int Height { get; set; }
 

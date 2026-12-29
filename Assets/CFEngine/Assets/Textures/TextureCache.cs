@@ -19,11 +19,13 @@ namespace CrystalFrost
 {
 	/// <summary>
 	/// Defines the interface for a worker that caches textures.
+	/// Defines an interface for a background worker that manages texture caching.
 	/// </summary>
 	public interface ITextureCacheWorker : IDisposable { }
 
 	/// <summary>
 	/// A background worker that caches textures.
+	/// A background worker that manages loading and saving texture assets to a local cache.
 	/// </summary>
 	public class TextureCacheWorker : BackgroundWorker, ITextureCacheWorker
 	{
@@ -48,6 +50,14 @@ namespace CrystalFrost
 		/// <param name="meshRequestQueue">A queue of texture requests.</param>
 		/// <param name="decodedCache">A queue of decoded textures to be cached.</param>
 		/// <param name="textureConfig">The configuration for textures.</param>
+		/// <param name="log">The logger for recording messages.</param>
+		/// <param name="runningIndicator">The provider for shutdown signals.</param>
+		/// <param name="aesMeshEncryptor">The encryptor for texture data.</param>
+		/// <param name="readyTextureQueue">The queue for ready textures.</param>
+		/// <param name="downloadRequestQueue">The queue for texture download requests.</param>
+		/// <param name="meshRequestQueue">The queue for texture requests.</param>
+		/// <param name="decodedCache">The queue for decoded textures to be cached.</param>
+		/// <param name="textureConfig">The texture configuration.</param>
 		public TextureCacheWorker(
 			ILogger<IMeshCacheWorker> log,
 			IProvideShutdownSignal runningIndicator,

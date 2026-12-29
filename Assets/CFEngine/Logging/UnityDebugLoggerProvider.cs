@@ -25,6 +25,7 @@ namespace CrystalFrost.Logging
         /// Initializes a new instance of the <see cref="UnityDebugLoggerProvider"/> class.
         /// </summary>
         /// <param name="configuration">The configuration.</param>
+        /// <param name="configuration">The configuration to use for the loggers.</param>
         public UnityDebugLoggerProvider(IConfiguration configuration)
         {
             // look for a subsection in the logging section we were provided.

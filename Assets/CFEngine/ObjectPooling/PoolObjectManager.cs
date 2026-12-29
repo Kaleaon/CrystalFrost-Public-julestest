@@ -9,6 +9,7 @@ namespace CrystalFrost.ObjectPooling
     {
         /// <summary>
         /// Manages a pooled object.
+        /// Manages the lifecycle of a pooled object, including its allocation, deallocation, and updates.
         /// </summary>
         public class PoolObjectManager : MonoBehaviour
         {
@@ -49,6 +50,8 @@ namespace CrystalFrost.ObjectPooling
             /// Allocates the object and assigns deallocation logic.
             /// </summary>
             /// <param name="deallocationLogic">The deallocation logic to use.</param>
+            /// Activates the pooled object and assigns its deallocation logic.
+            /// <param name="deallocationLogic">The logic to determine when the object should be deallocated.</param>
             public void AllocateSelf(IPoolObjectDeallocationLogic deallocationLogic)
             {
                 // set the object to active
@@ -62,6 +65,7 @@ namespace CrystalFrost.ObjectPooling
 
             /// <summary>
             /// Updates the object, checking if it requires deallocation.
+            /// Updates the object's state and checks if it requires deallocation.
             /// </summary>
             public void UpdateObject()
             {
@@ -84,6 +88,8 @@ namespace CrystalFrost.ObjectPooling
             /// Sets the deallocation logic for the object.
             /// </summary>
             /// <param name="deallocationLogic">The deallocation logic to use.</param>
+            /// Sets the deallocation logic for the pooled object.
+            /// <param name="deallocationLogic">The deallocation logic to assign.</param>
             public void SetDeallocationLogic(IPoolObjectDeallocationLogic deallocationLogic)
             {
                 this.deallocationLogic = deallocationLogic;
@@ -91,6 +97,7 @@ namespace CrystalFrost.ObjectPooling
 
             /// <summary>
             /// Deallocates the object and performs cleanup.
+            /// Deactivates the object, returns it to the pool, and performs necessary cleanup.
             /// </summary>
             public void DeallocateSelf()
             {

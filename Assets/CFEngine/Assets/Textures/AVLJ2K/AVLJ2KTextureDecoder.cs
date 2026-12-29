@@ -10,6 +10,7 @@ namespace CrystalFrost.Assets.Textures.AVLJ2K
 {
 	/// <summary>
 	/// A texture decoder that uses the avl_j2k library.
+	/// A texture decoder that uses the AVLJ2K library to decode JPEG2000 textures.
 	/// </summary>
 	public class AVLJ2KTextureDecoder : ITextureDecoder
 	{
@@ -34,6 +35,8 @@ namespace CrystalFrost.Assets.Textures.AVLJ2K
 		/// </summary>
 		/// <param name="log">A logger for logging messages.</param>
 		/// <param name="tgaReader">A TGA reader.</param>
+		/// <param name="log">The logger for recording messages.</param>
+		/// <param name="tgaReader">The TGA reader for converting decoded textures.</param>
 		public AVLJ2KTextureDecoder(
 			ILogger<AVLJ2KTextureDecoder> log,
 			ITgaReader tgaReader)
@@ -43,6 +46,11 @@ namespace CrystalFrost.Assets.Textures.AVLJ2K
 		}
 
 		/// <inheritdoc/>
+		/// <summary>
+		/// Decodes a JPEG2000 texture asset.
+		/// </summary>
+		/// <param name="texture">The texture asset to decode.</param>
+		/// <returns>A task that represents the asynchronous decode operation. The task result contains the decoded texture.</returns>
 		public Task<DecodedTexture> Decode(AssetTexture texture)
 		{
 			return Perf.Measure("AVLJ2KTextureDecoder.Decode",

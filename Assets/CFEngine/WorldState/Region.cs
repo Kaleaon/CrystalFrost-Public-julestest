@@ -5,6 +5,7 @@ namespace CrystalFrost.WorldState
 {
 	/// <summary>
 	/// Represents a region in the world.
+	/// Represents a region in the virtual world, containing its properties and objects.
 	/// </summary>
 	public class Region
 	{
@@ -18,6 +19,8 @@ namespace CrystalFrost.WorldState
 		public UUID RegionId;
 		/// <summary>
 		/// The objects in the region.
+		/// The unique identifier of the region.
+		/// A list of simulation objects within this region.
 		/// </summary>
 		public List<SimObject> Objects = new();
 		/// <summary>

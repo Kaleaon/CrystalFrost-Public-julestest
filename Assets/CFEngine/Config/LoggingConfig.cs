@@ -14,6 +14,8 @@ namespace CrystalFrost.Config
         // This creates the presets that can be modified by the user.
         /// <summary>
         /// The default logging values.
+    /// Contains configuration settings for the logging subsystem.
+        /// Provides default logging level settings for various components.
         /// </summary>
         public static Dictionary<string,string> DefaultValues = new Dictionary<string, string>()
         {
@@ -24,16 +26,19 @@ namespace CrystalFrost.Config
 
         /// <summary>
         /// The name of the configuration subsection.
+        /// The name of the configuration subsection for logging.
         /// </summary>
         public const string subsectionName = "Logging";
 
         /// <summary>
         /// The directory where logs will be stored.
+        /// Gets or sets the directory where log files will be stored.
         /// </summary>
         public string LogDirectory { get; set; } = "./Logs";
 
         /// <summary>
         /// The log levels for different parts of the application.
+        /// Defines the default log levels for different parts of the application.
         /// </summary>
         public object LogLevel = new {
             Default = "Information",

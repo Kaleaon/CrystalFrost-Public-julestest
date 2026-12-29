@@ -7,6 +7,7 @@ namespace CrystalFrost.Assets.Animation
 
 	/// <summary>
 	/// Defines the interface for an animation manager.
+	/// Defines an interface for a manager that handles animation assets.
 	/// </summary>
 	public interface IAnimationManager : IDisposable
 	{
@@ -15,11 +16,15 @@ namespace CrystalFrost.Assets.Animation
 		/// </summary>
 		/// <param name="primitive">The primitive to which the animation will be applied.</param>
 		/// <param name="animationId">The UUID of the animation to request.</param>
+		/// Requests an animation asset.
+		/// <param name="primitive">The primitive associated with the animation.</param>
+		/// <param name="animationId">The UUID of the animation asset.</param>
 		public void RequestAnimation(Primitive primitive, UUID animationId);
 	}
 
 	/// <summary>
 	/// Manages animations.
+	/// Manages the entire lifecycle of animation assets, from requesting and downloading to decoding and caching.
 	/// </summary>
 	public class AnimationManager : IAnimationManager
 	{
@@ -37,6 +42,11 @@ namespace CrystalFrost.Assets.Animation
 		/// <param name="downloadWorker">The worker that downloads animations.</param>
 		/// <param name="decodeWorker">The worker that decodes animations.</param>
 		/// <param name="animationCache">The animation cache.</param>
+		/// <param name="log">The logger for recording messages.</param>
+		/// <param name="requestQueue">The queue for animation requests.</param>
+		/// <param name="downloadWorker">The worker for downloading animations.</param>
+		/// <param name="decodeWorker">The worker for decoding animations.</param>
+		/// <param name="animationCache">The worker for caching animations.</param>
 		public AnimationManager(ILogger<AnimationManager> log,
 			IAnimationRequestQueue requestQueue,
 			IAnimationDownloadWorker downloadWorker,
@@ -51,6 +61,11 @@ namespace CrystalFrost.Assets.Animation
 		}
 
 		/// <inheritdoc/>
+		/// <summary>
+		/// Enqueues a request for an animation asset.
+		/// </summary>
+		/// <param name="primitive">The primitive associated with the animation.</param>
+		/// <param name="animationId">The UUID of the animation asset.</param>
 		public void RequestAnimation(Primitive primitive, UUID animationId)
 		{
 			//_log.LogInformation($"Request AnimationId: {animationId}");

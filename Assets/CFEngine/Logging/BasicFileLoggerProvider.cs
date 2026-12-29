@@ -7,6 +7,7 @@ namespace CrystalFrost.Logging
 {
 	/// <summary>
 	/// A provider for the basic file logger.
+	/// A provider for creating <see cref="BasicFileLogger"/> instances.
 	/// </summary>
 	public class BasicFileLoggerProvider : ILoggerProvider
 	{
@@ -18,6 +19,7 @@ namespace CrystalFrost.Logging
 		/// Initializes a new instance of the <see cref="BasicFileLoggerProvider"/> class.
 		/// </summary>
 		/// <param name="configuration">The configuration.</param>
+		/// <param name="configuration">The configuration to use for the loggers.</param>
 		public BasicFileLoggerProvider(IConfiguration configuration) 
 		{
 			_configuration = configuration.GetSection("BasicFileLogger");
@@ -25,12 +27,20 @@ namespace CrystalFrost.Logging
 		}
 
 		/// <inheritdoc/>
+		/// <summary>
+		/// Creates a new <see cref="BasicFileLogger"/> instance.
+		/// </summary>
+		/// <param name="categoryName">The category name for messages produced by the logger.</param>
+		/// <returns>A new <see cref="BasicFileLogger"/> instance.</returns>
 		public ILogger CreateLogger(string categoryName)
 		{
 			return _loggers.GetOrAdd(categoryName, name => new BasicFileLogger(name, _configuration, _writer));
 		}
 
 		/// <inheritdoc/>
+		/// <summary>
+		/// Releases all resources used by the <see cref="BasicFileLoggerProvider"/> object.
+		/// </summary>
 		public void Dispose()
 		{
 			_loggers.Clear();

@@ -19,6 +19,9 @@ namespace CrystalFrost.Assets.Textures.CSJ2K
         public int Height { get; }
         /// <summary>
         /// The width of the image.
+        /// Gets the raw byte data of the image.
+        /// Gets the height of the image.
+        /// Gets the width of the image.
         /// </summary>
         public int Width { get; }    
 
@@ -28,6 +31,7 @@ namespace CrystalFrost.Assets.Textures.CSJ2K
         /// <param name="width">The width of the image.</param>
         /// <param name="height">The height of the image.</param>
         /// <param name="bytes">The raw image data.</param>
+        /// <param name="bytes">The raw byte data of the image.</param>
         public RawBytesImage(int width, int height, byte[] bytes)
         {
             Data = bytes;
@@ -36,6 +40,11 @@ namespace CrystalFrost.Assets.Textures.CSJ2K
         }
 
         /// <inheritdoc/>
+        /// <summary>
+        /// Casts the image to the specified type.
+        /// </summary>
+        /// <typeparam name="T">The type to cast to.</typeparam>
+        /// <returns>The casted image.</returns>
         public T As<T>()
         {
             if (typeof(T) == typeof(RawBytesImage))

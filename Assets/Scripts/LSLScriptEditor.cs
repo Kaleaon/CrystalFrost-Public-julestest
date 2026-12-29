@@ -179,6 +179,8 @@ public class LSLScriptEditor : MonoBehaviour
     /// <summary>GridClient instance for LibreMetaverse integration</summary>
     private GridClient client;
     
+    private BuildTools buildTools;
+
     /// <summary>Dictionary storing all loaded scripts</summary>
     private Dictionary<string, ScriptData> scripts = new();
     
@@ -199,6 +201,12 @@ public class LSLScriptEditor : MonoBehaviour
     
     /// <summary>Flag indicating if compilation is in progress</summary>
     private bool isCompiling = false;
+    
+    /// <summary>Flag to prevent recursive UI change callbacks during syntax highlighting</summary>
+    private bool isUpdatingUI = false;
+
+    /// <summary>Active compilation coroutine reference for cancellation on error</summary>
+    private Coroutine activeCompileCoroutine = null;
     
     #endregion
     
@@ -290,7 +298,18 @@ public class LSLScriptEditor : MonoBehaviour
     {
         // Get GridClient reference for LibreMetaverse integration
         client = ClientManager.client;
+        buildTools = FindObjectOfType<BuildTools>();
         
+        if (client != null)
+        {
+            client.Inventory.ScriptRunningReply += OnScriptRunningReply;
+            if (client.Self != null)
+            {
+                client.Self.AlertMessage += OnAlertMessage;
+                client.Self.ChatFromSimulator += OnChatFromSimulator;
+            }
+        }
+
         // Load existing script library from disk
         LoadScriptLibrary();
     }
@@ -301,12 +320,14 @@ public class LSLScriptEditor : MonoBehaviour
     /// </summary>
     void OnDestroy()
     {
-        // Note: LSLScriptEditor doesn't subscribe to external events
-        // but this method is included for consistency and future expansion
         if (client != null)
         {
-            // Unsubscribe from any LibreMetaverse events if added in the future
-            // Example: client.Objects.ScriptRunningReply -= OnScriptRunningReply;
+            client.Inventory.ScriptRunningReply -= OnScriptRunningReply;
+            if (client.Self != null)
+            {
+                client.Self.AlertMessage -= OnAlertMessage;
+                client.Self.ChatFromSimulator -= OnChatFromSimulator;
+            }
         }
         
         // Save any unsaved changes before destruction
@@ -569,9 +590,25 @@ public class LSLScriptEditor : MonoBehaviour
     /// <param name="script">Script to display</param>
     void DisplayScript(ScriptData script)
     {
-        if (scriptEditor) scriptEditor.text = script.content;
+        if (script == null) return;
+
+        script.content = StripRichTextTags(script.content);
+
+        isUpdatingUI = true;
+        if (scriptEditor != null)
+        {
+            scriptEditor.onValueChanged.RemoveListener(OnScriptContentChanged);
+            scriptEditor.text = script.content;
+        }
+
         UpdateLineNumbers();
         ApplySyntaxHighlighting();
+
+        if (scriptEditor != null)
+        {
+            scriptEditor.onValueChanged.AddListener(OnScriptContentChanged);
+        }
+        isUpdatingUI = false;
     }
     
     /// <summary>
@@ -685,15 +722,28 @@ public class LSLScriptEditor : MonoBehaviour
     #region Editor Features
     
     /// <summary>
+    /// Utility to strip rich text formatting tags from LSL source code
+    /// </summary>
+    public static string StripRichTextTags(string text)
+    {
+        if (string.IsNullOrEmpty(text)) return text;
+        return Regex.Replace(text, @"</?color[^>]*>", "", RegexOptions.IgnoreCase);
+    }
+
+    /// <summary>
     /// Handle script content changes in real-time
     /// Updates line numbers, syntax highlighting, and modification status
     /// </summary>
     /// <param name="content">New script content</param>
     void OnScriptContentChanged(string content)
     {
+        if (isUpdatingUI) return;
+
         if (currentScript != null)
         {
-            currentScript.content = content;
+            // Decouple model from view: store clean raw text in data model
+            string rawContent = StripRichTextTags(content);
+            currentScript.content = rawContent;
             currentScript.isModified = true;
             currentScript.lastModified = System.DateTime.Now;
             
@@ -754,19 +804,31 @@ public class LSLScriptEditor : MonoBehaviour
     /// </summary>
     void ApplySyntaxHighlighting()
     {
-        if (scriptEditor == null) return;
-        
-        string content = scriptEditor.text;
-        
-        // Apply highlighting (simplified implementation)
-        // In production, this would use a more sophisticated syntax highlighter
-        content = HighlightKeywords(content);
-        content = HighlightFunctions(content);
-        content = HighlightComments(content);
-        content = HighlightStrings(content);
-        
-        // Note: TMP_InputField has limited rich text support
-        // A full implementation might use a custom text component
+        if (scriptEditor == null || currentScript == null) return;
+
+        isUpdatingUI = true;
+        if (scriptEditor != null)
+        {
+            scriptEditor.onValueChanged.RemoveListener(OnScriptContentChanged);
+        }
+
+        // Clean raw content in model
+        string rawContent = StripRichTextTags(currentScript.content);
+        currentScript.content = rawContent;
+
+        // Apply highlighting for view display
+        string highlighted = HighlightKeywords(rawContent);
+        highlighted = HighlightFunctions(highlighted);
+        highlighted = HighlightComments(highlighted);
+        highlighted = HighlightStrings(highlighted);
+
+        scriptEditor.text = highlighted;
+
+        if (scriptEditor != null)
+        {
+            scriptEditor.onValueChanged.AddListener(OnScriptContentChanged);
+        }
+        isUpdatingUI = false;
     }
     
     /// <summary>
@@ -997,90 +1059,252 @@ public class LSLScriptEditor : MonoBehaviour
     #region Script Compilation
     
     /// <summary>
-    /// Compile the current script
-    /// Performs syntax validation and error checking
+    /// Compile the current script by uploading it to the server.
+    /// 
+    /// This process involves:
+    /// 1. Performing a lightweight client-side syntax check (non-blocking).
+    /// 2. Creating a temporary inventory item if one doesn't exist.
+    /// 3. Using RequestUpdateScriptAgent to send the source code to the server.
+    /// 4. Waiting for a ScriptRunningReply which indicates successful compilation and execution.
+    /// 
+    /// Note: OpenSim and Second Life compile scripts on the server side. This method
+    /// bridges the local editor with the server's compiler.
     /// </summary>
     void CompileScript()
     {
         if (currentScript == null || isCompiling) return;
         
+        currentScript.content = StripRichTextTags(currentScript.content);
         isCompiling = true;
         if (statusText) statusText.text = "Compiling...";
         if (errorText) errorText.text = "";
         
-        StartCoroutine(CompileScriptCoroutine());
-    }
-    
-    /// <summary>
-    /// Asynchronous script compilation process
-    /// Simulates compilation time and performs validation
-    /// </summary>
-    /// <returns>Coroutine enumerator</returns>
-    System.Collections.IEnumerator CompileScriptCoroutine()
-    {
-        // Simulate compilation time (in production, this would call actual LSL compiler)
-        yield return new WaitForSeconds(1.0f);
-        
-        // Perform basic syntax validation
+        // Perform AST syntax validation via LibreMetaverse.LslTools
         List<ScriptError> errors = ValidateScript(currentScript.content);
-        
         currentScript.errors = errors;
-        
-        if (errors.Count == 0)
+
+        bool hasFatalErrors = errors.Any(e => e.type == ErrorType.Error);
+        if (errors.Count > 0)
         {
-            if (statusText) statusText.text = "Compilation successful";
-            if (errorText) errorText.text = "No errors found";
+             if (statusText) statusText.text = hasFatalErrors ? "Local syntax error" : $"Pre-compilation warnings: {errors.Count}";
+             DisplayErrors(errors);
+             if (hasFatalErrors)
+             {
+                 isCompiling = false;
+                 return;
+             }
         }
-        else
-        {
-            if (statusText) statusText.text = $"Compilation failed: {errors.Count} errors";
-            DisplayErrors(errors);
-        }
-        
-        isCompiling = false;
+
+        activeCompileCoroutine = StartCoroutine(UploadAndCompileCoroutine());
     }
-    
+
+    System.Collections.IEnumerator UploadAndCompileCoroutine()
+    {
+        // Create or update in inventory
+        yield return null; // Ensure we are on main thread if needed
+        
+        if (currentScript.itemID == UUID.Zero)
+        {
+             // Create new item
+             if (statusText) statusText.text = "Creating inventory item...";
+             UUID folder = client.Inventory.FindFolderForType(FolderType.Script);
+             if (folder == UUID.Zero) folder = client.Inventory.Store.RootFolder.UUID;
+
+             bool createComplete = false;
+             client.Inventory.RequestCreateItem(folder, currentScript.name, "Created by LSL Editor", AssetType.LSLText, UUID.Random(), InventoryType.LSL, PermissionMask.All, 
+                (success, item) => {
+                    if (success)
+                    {
+                        currentScript.itemID = item.UUID;
+                        currentScript.scriptID = item.AssetUUID;
+                    }
+                    else
+                    {
+                        Debug.LogError("Failed to create script item");
+                    }
+                    createComplete = true;
+                }
+             );
+
+             while (!createComplete) yield return null;
+             
+             if (currentScript.itemID == UUID.Zero)
+             {
+                 if (statusText) statusText.text = "Failed to create inventory item";
+                 isCompiling = false;
+                 activeCompileCoroutine = null;
+                 yield break;
+             }
+        }
+
+        // Now update the script content using clean raw model content
+        if (statusText) statusText.text = "Uploading script...";
+        
+        byte[] scriptBytes = System.Text.Encoding.UTF8.GetBytes(StripRichTextTags(currentScript.content));
+        client.Inventory.RequestUpdateScriptAgent(currentScript.itemID, scriptBytes);
+        
+        yield return new WaitForSeconds(5.0f);
+        if (isCompiling)
+        {
+             if (statusText) statusText.text = "Compilation timed out (no reply)";
+             isCompiling = false;
+             activeCompileCoroutine = null;
+        }
+    }
+
+    void OnScriptRunningReply(object sender, ScriptRunningReplyEventArgs e)
+    {
+        if (!isCompiling) return;
+        if (e.ItemID != currentScript.itemID) return;
+
+        isCompiling = false;
+        activeCompileCoroutine = null;
+
+        UnityMainThreadDispatcher.Instance().Enqueue(() => {
+            if (e.IsMono)
+            {
+                 if (statusText) statusText.text = "Compilation Successful!";
+                 if (errorText) errorText.text = "No errors.";
+            }
+            else
+            {
+                 if (statusText) statusText.text = "Compilation Failed";
+                 if (errorText) errorText.text = "Script compile failed on server.";
+            }
+        });
+    }
+
     /// <summary>
-    /// Validate script syntax and structure
-    /// Performs basic LSL syntax checking
+    /// Event handler for simulator AlertMessage network dispatches
+    /// Intercepts server-side compilation error alerts
+    /// </summary>
+    void OnAlertMessage(object sender, AlertMessageEventArgs e)
+    {
+        if (!isCompiling || string.IsNullOrEmpty(e.Message)) return;
+
+        string msg = e.Message;
+        if (msg.IndexOf("compile", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+            msg.IndexOf("error", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+            msg.IndexOf("failed", System.StringComparison.OrdinalIgnoreCase) >= 0)
+        {
+            HandleServerCompilationError(msg);
+        }
+    }
+
+    /// <summary>
+    /// Event handler for ChatFromSimulator network dispatches
+    /// Intercepts simulator compilation diagnostic messages
+    /// </summary>
+    void OnChatFromSimulator(object sender, ChatEventArgs e)
+    {
+        if (!isCompiling || string.IsNullOrEmpty(e.Message)) return;
+
+        string msg = e.Message;
+        if (msg.IndexOf("compile error", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+            msg.IndexOf("error(s) compile", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+            (msg.IndexOf("error", System.StringComparison.OrdinalIgnoreCase) >= 0 && msg.IndexOf("line", System.StringComparison.OrdinalIgnoreCase) >= 0))
+        {
+            HandleServerCompilationError(msg);
+        }
+    }
+
+    /// <summary>
+    /// Processes server compilation errors, cancelling active wait state and updating UI
+    /// </summary>
+    private void HandleServerCompilationError(string errorMessage)
+    {
+        isCompiling = false;
+
+        if (activeCompileCoroutine != null)
+        {
+            StopCoroutine(activeCompileCoroutine);
+            activeCompileCoroutine = null;
+        }
+
+        UnityMainThreadDispatcher.Instance().Enqueue(() => {
+            if (statusText) statusText.text = "Compilation Failed";
+            if (errorText) errorText.text = errorMessage;
+        });
+    }
+
+    /// <summary>
+    /// Validate script syntax and structure using LibreMetaverse.LslTools AST parser.
+    /// Performs local LSL syntax checking with line and column error details.
     /// </summary>
     /// <param name="content">Script content to validate</param>
     /// <returns>List of found errors</returns>
     List<ScriptError> ValidateScript(string content)
     {
         var errors = new List<ScriptError>();
-        string[] lines = content.Split('\n');
-        
-        for (int i = 0; i < lines.Length; i++)
+        if (string.IsNullOrEmpty(content)) return errors;
+
+        string cleanContent = StripRichTextTags(content);
+        string tempFilePath = Path.Combine(Application.temporaryCachePath, $"lsl_validate_{System.Guid.NewGuid()}.lsl");
+
+        try
         {
-            string line = lines[i].Trim();
-            
-            // Basic syntax validation rules
-            if (line.Contains("llSay") && !line.Contains(";"))
+            File.WriteAllText(tempFilePath, cleanContent);
+
+            YYClass.cs0syntax parser = new YYClass.cs0syntax();
+            if (parser.m_symbols != null && parser.m_lexer != null)
             {
-                errors.Add(new ScriptError
+                parser.m_symbols.GetParser(parser.m_lexer);
+                if (parser.m_lexer.tokens != null)
                 {
-                    line = i + 1,
-                    message = "Missing semicolon",
-                    type = ErrorType.Error
-                });
+                    parser.m_lexer.tokens.GetDfa();
+                }
             }
-            
-            // Check for unmatched braces (simplified check)
-            int openBraces = line.Count(c => c == '{');
-            int closeBraces = line.Count(c => c == '}');
-            
-            if (openBraces != closeBraces && line.Contains("{") && line.Contains("}"))
+
+            LibreMetaverse.LslTools.CsReader reader = new LibreMetaverse.LslTools.CsReader(tempFilePath);
+            LibreMetaverse.LslTools.SYMBOL ast = parser.Parse(reader);
+
+            if (parser.m_lexer != null && parser.m_lexer.tokens != null && parser.m_lexer.tokens.erh != null)
             {
-                errors.Add(new ScriptError
+                if (parser.m_lexer.tokens.erh.counter > 0)
                 {
-                    line = i + 1,
-                    message = "Unmatched braces",
-                    type = ErrorType.Warning
-                });
+                    errors.Add(new ScriptError
+                    {
+                        line = 1,
+                        column = 1,
+                        message = $"LslTools reported {parser.m_lexer.tokens.erh.counter} syntax issue(s)",
+                        type = ErrorType.Warning
+                    });
+                }
             }
         }
-        
+        catch (LibreMetaverse.LslTools.CSToolsException ex)
+        {
+            int line = (ex.slInfo != null && ex.slInfo.lineNumber > 0) ? ex.slInfo.lineNumber : 1;
+            int col = (ex.slInfo != null && ex.slInfo.charPosition > 0) ? ex.slInfo.charPosition : 1;
+            string msg = !string.IsNullOrEmpty(ex.sInput) ? ex.sInput : ex.Message;
+
+            errors.Add(new ScriptError
+            {
+                line = line,
+                column = col,
+                message = msg,
+                type = ErrorType.Error
+            });
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogWarning($"LslTools validation warning: {ex.Message}");
+            errors.Add(new ScriptError
+            {
+                line = 1,
+                column = 1,
+                message = $"Validation warning: {ex.Message}",
+                type = ErrorType.Warning
+            });
+        }
+        finally
+        {
+            if (File.Exists(tempFilePath))
+            {
+                try { File.Delete(tempFilePath); } catch { }
+            }
+        }
+
         return errors;
     }
     
@@ -1096,7 +1320,7 @@ public class LSLScriptEditor : MonoBehaviour
         string errorDisplay = "";
         foreach (var error in errors)
         {
-            errorDisplay += $"Line {error.line}: {error.message}\n";
+            errorDisplay += $"Line {error.line}, Col {error.column}: {error.message}\n";
         }
         
         errorText.text = errorDisplay;
@@ -1107,20 +1331,45 @@ public class LSLScriptEditor : MonoBehaviour
     #region Script Execution
     
     /// <summary>
-    /// Run/upload the current script to Second Life
-    /// In production, this would upload the script to the selected object
+    /// Run/upload the current script to the selected object in the scene.
+    /// 
+    /// This method performs the following:
+    /// 1. Verifies a primitive is selected via BuildTools.
+    /// 2. Ensures the script has been compiled/saved to Agent Inventory (has a UUID).
+    /// 3. Drops the script item from Agent Inventory into the Task Inventory of the selected primitive.
+    /// 
+    /// This enables "Live Editing" where you write code in the viewer, and it is immediately
+    /// transferred to the in-world object for execution. This supports standard LSL and OSSL
+    /// depending on server support.
     /// </summary>
     void RunScript()
     {
         if (currentScript == null) return;
         
-        // In production, this would:
-        // 1. Ensure script is compiled successfully
-        // 2. Upload script to selected object in SL
-        // 3. Set script to running state
-        if (statusText) statusText.text = "Script would be uploaded and run";
+        if (buildTools == null) buildTools = FindObjectOfType<BuildTools>();
+        if (buildTools == null || buildTools.SelectedPrim == null)
+        {
+            if (statusText) statusText.text = "No object selected to run script on.";
+            return;
+        }
+
+        if (currentScript.itemID == UUID.Zero)
+        {
+            // Must save/compile first
+            if (statusText) statusText.text = "Please Save/Compile script first.";
+            CompileScript();
+            return;
+        }
+
+        // Upload script to selected object in SL
+        // We drop the inventory item into the task inventory
+        if (statusText) statusText.text = "Dropping script to object...";
         
-        Debug.Log($"Running script: {currentScript.name}");
+        client.Inventory.DropItem(buildTools.SelectedPrim.LocalID, currentScript.itemID);
+        
+        if (statusText) statusText.text = "Script dropped to object.";
+        
+        Debug.Log($"Running script: {currentScript.name} on {buildTools.SelectedPrim.LocalID}");
     }
     
     /// <summary>

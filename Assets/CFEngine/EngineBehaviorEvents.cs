@@ -5,6 +5,7 @@ namespace CrystalFrost
 {
     /// <summary>
     /// Defines events that are raised in response to the Unity message loop.
+    /// Defines events corresponding to Unity's MonoBehaviour lifecycle methods.
     /// </summary>
     public interface IEngineBehaviorEvents
     {
@@ -38,6 +39,14 @@ namespace CrystalFrost
         event Action OnDisable;
         /// <summary>
         /// This event is raised when the MonoBehaviour will be destroyed.
+        /// Occurs when the script instance is being loaded.
+        /// Occurs when the object becomes enabled and active.
+        /// Occurs on the frame when a script is enabled just before any of the Update methods are called the first time.
+        /// Occurs every fixed framerate frame.
+        /// Occurs every frame.
+        /// Occurs every frame, after all Update functions have been called.
+        /// Occurs when the behaviour becomes disabled or inactive.
+        /// Occurs when the MonoBehaviour will be destroyed.
         /// </summary>
         event Action OnDestroy;
 
@@ -71,12 +80,22 @@ namespace CrystalFrost
         void DoOnDisable();
         /// <summary>
         /// Raises the OnDestroy event.
+        /// Invokes the Awake event.
+        /// Invokes the OnEnable event.
+        /// Invokes the Start event.
+        /// Invokes the FixedUpdate event.
+        /// Invokes the Update event.
+        /// Invokes the LateUpdate event.
+        /// Invokes the OnDisable event.
+        /// Invokes the OnDestroy event.
         /// </summary>
         void DoOnDestroy();
     }
 
     /// <summary>
     /// Implements the <see cref="IEngineBehaviorEvents"/> interface.
+    /// Implements events corresponding to Unity's MonoBehaviour lifecycle methods,
+    /// allowing other parts of the application to subscribe to these events.
     /// </summary>
     public class EngineBehaviorEvents : IEngineBehaviorEvents
     {

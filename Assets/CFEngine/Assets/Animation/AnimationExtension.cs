@@ -7,6 +7,7 @@ namespace CrystalFrost.Assets.Animation
 {
 	/// <summary>
 	/// Provides extension methods for animations.
+	/// Provides extension methods for working with animation data.
 	/// </summary>
 	public static class AnimationExtensions
 	{
@@ -30,6 +31,8 @@ namespace CrystalFrost.Assets.Animation
 		/// <param name="root">The root transform of the skeleton.</param>
 		/// <param name="bones">A dictionary of bones in the skeleton, keyed by name.</param>
 		/// <returns>The converted <see cref="AnimationClip"/>.</returns>
+		/// <param name="bones">A dictionary of bones in the skeleton.</param>
+		/// <returns>A new <see cref="AnimationClip"/>.</returns>
 		public static AnimationClip ToUnityAnimationClip(this DecodedAnimation animation, Transform root, Dictionary<string, Transform> bones)
 		{
 			var clip = new AnimationClip();

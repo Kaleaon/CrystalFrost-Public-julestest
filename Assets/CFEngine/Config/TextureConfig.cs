@@ -25,6 +25,9 @@ namespace CrystalFrost.Config
         /// Gets the path to the cache.
         /// </summary>
         /// <returns>The path to the cache.</returns>
+		/// Gets or sets a value indicating whether texture caching is allowed.
+		/// Gets the full path to the texture cache directory.
+		/// <returns>The texture cache path.</returns>
 		public string getCachePath()
 		{
 			return cachePath;

@@ -5,6 +5,7 @@ namespace CrystalFrost.Assets.Animation
 {
 	/// <summary>
 	/// Defines the interface for an animation decoder.
+	/// Defines an interface for decoding animation assets.
 	/// </summary>
 	public interface IAnimationDecoder
 	{
@@ -17,6 +18,7 @@ namespace CrystalFrost.Assets.Animation
 
 	/// <summary>
 	/// Decodes animations.
+	/// Decodes animation assets from their raw format into a structured format.
 	/// </summary>
 	public class AnimationDecoder : IAnimationDecoder
 	{
@@ -26,12 +28,17 @@ namespace CrystalFrost.Assets.Animation
 		/// Initializes a new instance of the <see cref="AnimationDecoder"/> class.
 		/// </summary>
 		/// <param name="readyAnimationQueue">The queue to which decoded animations will be added.</param>
+		/// <param name="readyAnimationQueue">The queue for decoded animations.</param>
 		public AnimationDecoder(IDecodedAnimationQueue readyAnimationQueue)
 		{
 			_readyAnimationQueue = readyAnimationQueue;
 		}
 
 		/// <inheritdoc/>
+		/// <summary>
+		/// Decodes the specified animation request and enqueues it when ready.
+		/// </summary>
+		/// <param name="request">The animation request to decode.</param>
 		public void Decode(AnimationRequest request)
 		{
 			TranscodeFacetedAnimationAtDetailLevel(request);

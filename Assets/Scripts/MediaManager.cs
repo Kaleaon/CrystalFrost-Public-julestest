@@ -259,7 +259,7 @@ public class MediaManager : MonoBehaviour
         {
             currentParcelMediaUrl = e.MediaURL;
             if (parcelMediaUrl) parcelMediaUrl.text = e.MediaURL;
-            if (parcelMediaTitle) parcelMediaTitle.text = "Parcel Media";
+            if (parcelMediaTitle) parcelMediaTitle.text = LocalizationManager.GetString("media.title.parcel_media", "Parcel Media");
             
             // Auto-play if enabled
             if (autoPlayToggle && autoPlayToggle.isOn && !string.IsNullOrEmpty(e.MediaURL))
@@ -277,7 +277,7 @@ public class MediaManager : MonoBehaviour
             {
                 currentMusicStreamUrl = e.Result.MusicURL;
                 if (streamUrl) streamUrl.text = e.Result.MusicURL;
-                if (streamTitle) streamTitle.text = "Parcel Music";
+                if (streamTitle) streamTitle.text = LocalizationManager.GetString("media.title.parcel_music", "Parcel Music");
                 
                 // Auto-play music if enabled
                 if (autoPlayToggle && autoPlayToggle.isOn)
@@ -490,7 +490,7 @@ public class MediaManager : MonoBehaviour
             var buttonText = muteButton.GetComponentInChildren<TMP_Text>();
             if (buttonText)
             {
-                buttonText.text = audioSource.mute ? "Unmute" : "Mute";
+                buttonText.text = audioSource.mute ? LocalizationManager.GetString("media.button.unmute", "Unmute") : LocalizationManager.GetString("media.button.mute", "Mute");
             }
         }
     }
@@ -513,11 +513,40 @@ public class MediaManager : MonoBehaviour
     {
         if (mediaUrlField == null || string.IsNullOrEmpty(mediaUrlField.text)) return;
         
-        // This would set media on the selected object
-        Debug.Log($"Setting media URL: {mediaUrlField.text}");
+        var buildTools = FindObjectOfType<BuildTools>();
+        if (buildTools == null || buildTools.SelectedPrim == null)
+        {
+             Debug.LogWarning("No primitive selected to set media on.");
+             return;
+        }
         
-        // Implementation would depend on object selection system
-        // and LibreMetaverse media setting methods
+        var prim = buildTools.SelectedPrim;
+        Debug.Log($"Setting media URL: {mediaUrlField.text} on prim {prim.LocalID}");
+        
+        MediaEntry me = new MediaEntry();
+        me.CurrentURL = mediaUrlField.text;
+        me.HomePage = mediaUrlField.text;
+        me.AutoLoop = loopMediaToggle != null && loopMediaToggle.isOn;
+        me.AutoPlay = autoPlayToggle != null && autoPlayToggle.isOn;
+        me.Height = 512; // Default
+        me.Width = 512; // Default
+        me.AutoScale = false;
+
+        // Attempt to determine face count. If indeterminate, assume 1 (or 6 for box? but default texture face array might differ)
+        int faceCount = 0;
+        if (prim.Textures != null && prim.Textures.FaceTextures != null)
+            faceCount = prim.Textures.FaceTextures.Length;
+        else
+            faceCount = 6; // Fallback
+
+        MediaEntry[] entries = new MediaEntry[faceCount];
+        // Set on face 0 by default
+        entries[0] = me;
+        
+        if (client != null)
+        {
+             client.Objects.UpdateObjectMedia(client.Network.CurrentSim, prim.LocalID, entries);
+        }
     }
 
     void PlayParcelMedia()
@@ -531,7 +560,7 @@ public class MediaManager : MonoBehaviour
             videoPlayer.Play();
             isPlayingParcelMedia = true;
             
-            if (mediaTitle) mediaTitle.text = "Parcel Media";
+            if (mediaTitle) mediaTitle.text = LocalizationManager.GetString("media.title.parcel_media", "Parcel Media");
         }
         catch (Exception ex)
         {
@@ -576,7 +605,7 @@ public class MediaManager : MonoBehaviour
                 musicAudioSource.Play();
                 isPlayingMusicStream = true;
                 
-                if (streamTitle) streamTitle.text = "Playing Music Stream";
+                if (streamTitle) streamTitle.text = LocalizationManager.GetString("media.title.playing_music_stream", "Playing Music Stream");
             }
             else
             {
@@ -592,7 +621,7 @@ public class MediaManager : MonoBehaviour
             musicAudioSource.Stop();
             isPlayingMusicStream = false;
             
-            if (streamTitle) streamTitle.text = "Music Stream Stopped";
+            if (streamTitle) streamTitle.text = LocalizationManager.GetString("media.title.music_stream_stopped", "Music Stream Stopped");
         }
     }
 
@@ -631,7 +660,7 @@ public class MediaManager : MonoBehaviour
             videoPlayer.url = url;
             videoPlayer.Play();
             
-            if (mediaTitle) mediaTitle.text = "Custom Media";
+            if (mediaTitle) mediaTitle.text = LocalizationManager.GetString("media.title.custom_media", "Custom Media");
         }
         catch (Exception ex)
         {

@@ -16,6 +16,8 @@ namespace CrystalFrost.Assets.Animation
 	public interface IAnimationDownloadWorker : IDisposable { }
 	/// <summary>
 	/// A background worker that downloads animations.
+	/// Defines an interface for a background worker that downloads animation assets.
+	/// A background worker that downloads animation assets from the grid.
 	/// </summary>
 	public class AnimationDownloadWorker : BackgroundWorker, IAnimationDownloadWorker
 	{
@@ -34,6 +36,12 @@ namespace CrystalFrost.Assets.Animation
 		/// <param name="downloadedAnimationQueue">A queue of downloaded animations.</param>
 		/// <param name="downloadRequestQueue">A queue of animations to be downloaded.</param>
 		/// <param name="AnimationConfig">The configuration for animations.</param>
+		/// <param name="log">The logger for recording messages.</param>
+		/// <param name="runningIndicator">The provider for shutdown signals.</param>
+		/// <param name="client">The grid client.</param>
+		/// <param name="downloadedAnimationQueue">The queue for downloaded animations to be cached.</param>
+		/// <param name="downloadRequestQueue">The queue for animation download requests.</param>
+		/// <param name="AnimationConfig">The animation configuration.</param>
 		public AnimationDownloadWorker(
 			ILogger<AnimationDownloadWorker> log,
 			IProvideShutdownSignal runningIndicator,

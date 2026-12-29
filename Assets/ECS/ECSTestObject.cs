@@ -4,6 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// A test object for the Entity Component System.
+/// A test object for ECS experiments.
 /// </summary>
 public class ECSTestObject : MonoBehaviour
 {

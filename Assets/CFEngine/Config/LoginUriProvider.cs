@@ -4,23 +4,29 @@ namespace CrystalFrost.Config
 {
 	/// <summary>
 	/// Defines the interface for a login URI provider.
+	/// Defines a provider for retrieving the login URI for the grid.
 	/// </summary>
 	public interface ILoginUriProvider
 	{
 		/// <summary>
 		/// Gets the login URI.
 		/// </summary>
-		/// <returns>The login URI.</returns>
+		/// <returns>The login URI string.</returns>
 		string GetLoginUri();
 	}
 
 	/// <summary>
 	/// Provides the login URI.
+	/// Provides the login URI for the grid by retrieving it from the configuration.
 	/// </summary>
 	public class LoginUriProvider : ILoginUriProvider
 	{
 
 		/// <inheritdoc/>
+		/// <summary>
+		/// Gets the login URI from the application's configuration.
+		/// </summary>
+		/// <returns>The login URI string.</returns>
 		public string GetLoginUri()
 		{
             // TODO: add the grid stuff

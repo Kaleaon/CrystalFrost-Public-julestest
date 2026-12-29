@@ -7,6 +7,9 @@ using UnityEngine;
 
 namespace CrystalFrost.Assets.Mesh
 {
+	/// <summary>
+	/// Provides extension methods for working with mesh data.
+	/// </summary>
 	public static class MeshExtensions
 	{
 		/// <summary>

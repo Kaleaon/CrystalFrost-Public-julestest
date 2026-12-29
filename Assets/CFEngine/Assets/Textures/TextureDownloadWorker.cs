@@ -13,11 +13,13 @@ namespace CrystalFrost.Assets.Textures
 {
 	/// <summary>
 	/// Defines the interface for a worker that downloads textures.
+	/// Defines an interface for a background worker that downloads texture assets.
 	/// </summary>
 	public interface ITextureDownloadWorker : IDisposable { }
 
 	/// <summary>
 	/// A background worker that downloads textures.
+	/// A background worker that downloads texture assets from the grid.
 	/// </summary>
 	public class TextureDownloadWorker : BackgroundWorker, ITextureDownloadWorker
 	{
@@ -36,6 +38,12 @@ namespace CrystalFrost.Assets.Textures
 		/// <param name="downloadedTextureQueue">A queue of downloaded textures.</param>
 		/// <param name="downloadRequestQueue">A queue of textures to be downloaded.</param>
 		/// <param name="textureConfig">The configuration for textures.</param>
+		/// <param name="log">The logger for recording messages.</param>
+		/// <param name="runningIndicator">The provider for shutdown signals.</param>
+		/// <param name="client">The grid client.</param>
+		/// <param name="downloadedTextureQueue">The queue for downloaded textures.</param>
+		/// <param name="downloadRequestQueue">The queue for texture download requests.</param>
+		/// <param name="textureConfig">The texture configuration.</param>
 		public TextureDownloadWorker(
 			ILogger<TextureDownloadWorker> log,
 			IProvideShutdownSignal runningIndicator,

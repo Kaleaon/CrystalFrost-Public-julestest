@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using CrystalFrost.Assets;
 using CrystalFrost.Assets.CFEngine.WorldState;
 using CrystalFrost.Assets.Mesh;
@@ -9,6 +9,7 @@ using CrystalFrost.Assets.Textures.AVLJ2K;
 using CrystalFrost.Client.Credentials;
 using CrystalFrost.Config;
 using CrystalFrost.Exceptions;
+using CrystalFrost.Security;
 using CrystalFrost.Lib;
 using CrystalFrost.Logging;
 using CrystalFrost.Timing;
@@ -40,6 +41,11 @@ namespace CrystalFrost
 		/// <typeparam name="T">The type of service to get.</typeparam>
 		/// <returns>A service object of type <typeparamref name="T"/>.</returns>
 		/// <exception cref="ApplicationException">Thrown if the service cannot be provided.</exception>
+		/// Gets a required service of type <typeparamref name="T"/> from the service provider.
+		/// Will throw an exception if the service cannot be resolved.
+		/// <typeparam name="T">The type of service to retrieve.</typeparam>
+		/// <returns>An instance of the requested service.</returns>
+		/// <exception cref="ApplicationException">Thrown when the requested service cannot be provided.</exception>
 		public static T GetService<T>()
 		{
 			if (!_initialized) Initialize();
@@ -62,6 +68,7 @@ namespace CrystalFrost
         /// <param name="sect">The name of the configuration section to get.</param>
         /// <returns>The requested configuration section.</returns>
         public static IConfigurationSection GetConfigSection (string sect) => Services._configRoot.GetSection(sect);
+		/// <param name="sect">The key of the configuration section to retrieve.</param>
 
 		private static void Initialize()
 		{
@@ -196,7 +203,7 @@ namespace CrystalFrost
 			_serviceCollection.AddScoped<IAnimationDecoder, AnimationDecoder>();
 
 			// asset manager.
-			_serviceCollection.AddSingleton<IAssetManager, AssetManager>();
+			_serviceCollection.AddSingleton<IAssetManager, CFAssetManager>();
 
 			// object pooling
 			_serviceCollection.AddSingleton<IObjectPoolingService, ObjectPoolingService>();
@@ -209,6 +216,8 @@ namespace CrystalFrost
 			_serviceCollection.AddSingleton<ITransformTexCoords, TransformTexCoordsForUnity>();
 
 			_serviceCollection.AddSingleton<IGlobalExceptionHandler, GlobalExceptionHandler>();
+			_serviceCollection.AddSingleton<IUserFriendlyExceptionMapper, UserFriendlyExceptionMapper>();
+			_serviceCollection.AddSingleton<ITlsPolicy, TlsPolicy>();
 
 			// world state stuff
 			_serviceCollection.AddSingleton<IHandleTerseUpdate, HandleTerseUpdate>();

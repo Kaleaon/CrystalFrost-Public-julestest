@@ -14,6 +14,7 @@ namespace CrystalFrost.Config
         // =============== Frustum Culling ===============
         /// <summary>
         /// Whether frustum culling is enabled.
+        /// Gets or sets a value indicating whether frustum culling is enabled.
         /// </summary>
         public bool FrustumCulling { get; set; } = true;
         /// <summary>
@@ -26,6 +27,8 @@ namespace CrystalFrost.Config
         public float NonMeshSculptSphereRadius { get; set; } = 20f;
         /// <summary>
         /// The number of milliseconds between checks for new objects to add to the view.
+        /// Gets or sets the sphere radius for non-mesh sculpts to determine if they are in view.
+        /// Gets or sets the time in milliseconds between checks for new objects to add to the view.
         /// </summary>
         public int NewObjectPollMS { get; set; } = 100;
     }

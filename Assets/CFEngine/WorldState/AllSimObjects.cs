@@ -43,6 +43,8 @@ namespace CrystalFrost.WorldState
 		/// </summary>
 		/// <param name="log">A logger for logging messages.</param>
 		/// <param name="newSimObjectQueue">A queue for new simulation objects.</param>
+		/// <param name="log">The logger for recording messages.</param>
+		/// <param name="newSimObjectQueue">The queue for new simulation objects.</param>
 		public AllSimObjects(ILogger<AllSimObjects> log,
 			INewSimObjectQueue newSimObjectQueue)
 		{

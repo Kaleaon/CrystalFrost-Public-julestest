@@ -27,6 +27,10 @@ namespace CrystalFrost.Lib
         /// <param name="targetConcurrency">The target number of concurrent tasks.</param>
         /// <param name="log">A logger for logging messages.</param>
         /// <param name="runningIndicator">A signal that indicates that the application is shutting down.</param>
+        /// <param name="name">The name of the worker, used for logging.</param>
+        /// <param name="targetConcurrency">The desired number of concurrent tasks.</param>
+        /// <param name="log">The logger for recording messages.</param>
+        /// <param name="runningIndicator">The provider for shutdown signals.</param>
         protected BackgroundWorker(
             string name,
 			int targetConcurrency,
@@ -41,6 +45,9 @@ namespace CrystalFrost.Lib
         }
 
         /// <inheritdoc/>
+        /// <summary>
+        /// Releases all resources used by the <see cref="BackgroundWorker"/> object.
+        /// </summary>
         public virtual void Dispose()
         {
             _runningIndicator.OnShutdown -= ShutdownSignaled;

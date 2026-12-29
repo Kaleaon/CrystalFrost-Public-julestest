@@ -36,6 +36,7 @@ namespace CrystalFrost
         /// Initializes a new instance of the <see cref="ProvideShutdownSignal"/> class.
         /// </summary>
         /// <param name="log">A logger for logging messages.</param>
+        /// <param name="log">The logger for recording messages.</param>
         /// <param name="unityMode">The Unity editor events provider.</param>
         public ProvideShutdownSignal(ILogger<ProvideShutdownSignal> log,
             IUnityEditorEvents unityMode)
@@ -62,6 +63,9 @@ namespace CrystalFrost
         }
 
         /// <inheritdoc/>
+        /// <summary>
+        /// Releases all resources used by the <see cref="ProvideShutdownSignal"/> object.
+        /// </summary>
         public void Dispose()
         {
             _editorEvents.BeforeAssemblyReload -= BeforeEditorAssemblyReload;

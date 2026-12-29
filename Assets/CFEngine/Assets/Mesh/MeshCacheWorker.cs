@@ -17,11 +17,13 @@ namespace CrystalFrost.Assets.Mesh
 {
 	/// <summary>
 	/// Defines the interface for a worker that caches meshes.
+	/// Defines an interface for a background worker that manages mesh caching.
 	/// </summary>
 	public interface IMeshCacheWorker : IDisposable { }
 
 	/// <summary>
 	/// A background worker that caches meshes.
+	/// A background worker that manages loading and saving mesh assets to a local cache.
 	/// </summary>
 	public class MeshCacheWorker : BackgroundWorker, IMeshCacheWorker
 	{
@@ -45,6 +47,14 @@ namespace CrystalFrost.Assets.Mesh
 		/// <param name="meshRequestQueue">A queue of meshes to be processed.</param>
 		/// <param name="downloadedCache">A queue of downloaded meshes to be cached.</param>
 		/// <param name="meshConfig">The configuration for meshes.</param>
+		/// <param name="log">The logger for recording messages.</param>
+		/// <param name="runningIndicator">The provider for shutdown signals.</param>
+		/// <param name="aesMeshEncryptor">The encryptor for mesh data.</param>
+		/// <param name="downloaded">The queue for downloaded meshes.</param>
+		/// <param name="downloadRequestQueue">The queue for mesh download requests.</param>
+		/// <param name="meshRequestQueue">The queue for mesh requests.</param>
+		/// <param name="downloadedCache">The queue for downloaded meshes to be cached.</param>
+		/// <param name="meshConfig">The mesh configuration.</param>
 		public MeshCacheWorker(
 			ILogger<IMeshCacheWorker> log,
 			IProvideShutdownSignal runningIndicator,

@@ -17,6 +17,7 @@ namespace CrystalFrost.Config
 
 		/// <summary>
 		/// Whether caching is allowed.
+		/// Gets or sets a value indicating whether animation caching is allowed.
 		/// </summary>
 		public bool isCachingAllowed { get; set; } = true;
 
@@ -24,6 +25,8 @@ namespace CrystalFrost.Config
 		/// Gets the path to the cache.
 		/// </summary>
 		/// <returns>The path to the cache.</returns>
+		/// Gets the full path to the animation cache directory.
+		/// <returns>The animation cache path.</returns>
 		public string GetCachePath()
 		{
 			return cachePath;

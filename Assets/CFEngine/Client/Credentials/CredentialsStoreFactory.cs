@@ -4,6 +4,7 @@ namespace CrystalFrost.Client.Credentials
 {
     /// <summary>
     /// Defines the interface for a factory that creates credentials stores.
+    /// Defines a factory for creating platform-specific credential stores.
     /// </summary>
     public interface ICredentialsStoreFactory
     {
@@ -11,6 +12,8 @@ namespace CrystalFrost.Client.Credentials
         /// Gets a credentials store that is appropriate for the current operating system.
         /// </summary>
         /// <returns>A credentials store.</returns>
+        /// Gets a credential store appropriate for the current operating system.
+        /// <returns>An instance of <see cref="ICredentialsStore"/>.</returns>
         ICredentialsStore GetCredentialsStore();
     }
 
@@ -20,6 +23,13 @@ namespace CrystalFrost.Client.Credentials
     public class CredentialsStoreFactory : ICredentialsStoreFactory
     {
         /// <inheritdoc/>
+    /// Implements a factory for creating platform-specific credential stores.
+        /// <summary>
+        /// Gets a credential store appropriate for the current operating system.
+        /// <returns>
+        /// An instance of <see cref="IWindowsCredentialsStore"/> on Windows,
+        /// or <see cref="IDefaultCredentialsStore"/> on other platforms.
+        /// </returns>
         public ICredentialsStore GetCredentialsStore()
         {
             // Get a creditals store that is appropriate for the operating system.

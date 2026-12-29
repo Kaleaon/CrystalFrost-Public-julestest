@@ -14,11 +14,13 @@ namespace CrystalFrost.Assets
 {
 	/// <summary>
 	/// Defines the interface for a worker that decodes textures.
+	/// Defines an interface for a background worker that decodes texture assets.
 	/// </summary>
 	public interface ITextureDecodeWorker : IDisposable { }
 
 	/// <summary>
 	/// A background worker that decodes textures.
+	/// A background worker that decodes downloaded texture assets.
 	/// </summary>
 	public class TextureDecodeWorker : BackgroundWorker, ITextureDecodeWorker
 	{
@@ -36,6 +38,12 @@ namespace CrystalFrost.Assets
 		/// <param name="readyTextureQueue">A queue of decoded textures.</param>
 		/// <param name="downloadedTextureQueue">A queue of downloaded textures to be decoded.</param>
 		/// <param name="textureConfig">The configuration for textures.</param>
+		/// <param name="log">The logger for recording messages.</param>
+		/// <param name="runningIndicator">The provider for shutdown signals.</param>
+		/// <param name="decoder">The texture decoder.</param>
+		/// <param name="readyTextureQueue">The queue for decoded textures to be cached.</param>
+		/// <param name="downloadedTextureQueue">The queue for downloaded textures.</param>
+		/// <param name="textureConfig">The texture configuration.</param>
 		public TextureDecodeWorker(
 			ILogger<TextureDecodeWorker> log,
 			IProvideShutdownSignal runningIndicator,

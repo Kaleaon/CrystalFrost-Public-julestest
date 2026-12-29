@@ -6,6 +6,7 @@ namespace CrystalFrost.Assets.Mesh
 {
     /// <summary>
     /// Represents a decoded mesh.
+    /// Represents a decoded mesh, including its raw mesh data and skinning information.
     /// </summary>
     public class DecodedMesh
     {
@@ -32,6 +33,11 @@ namespace CrystalFrost.Assets.Mesh
         /// <summary>
         /// The asset ID of the mesh.
         /// </summary>
+        /// A list of raw mesh data for each submesh.
+		/// A flag indicating whether the mesh is skinned.
+		/// The bind shape matrix of the mesh.
+		/// The pelvis offset matrix of the mesh.
+		/// An array of joints in the mesh.
 		public UUID assetId;
     }
 }

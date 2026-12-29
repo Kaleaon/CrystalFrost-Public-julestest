@@ -24,6 +24,9 @@ namespace CrystalFrost.Config
         /// Gets the path to the cache.
         /// </summary>
         /// <returns>The path to the cache.</returns>
+		/// Gets or sets a value indicating whether mesh caching is allowed.
+		/// Gets the full path to the mesh cache directory.
+		/// <returns>The mesh cache path.</returns>
 		public string GetCachePath()
 		{
 			return cachePath;

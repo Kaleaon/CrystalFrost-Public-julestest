@@ -13,6 +13,7 @@ namespace CrystalFrost.Assets.Textures.CSJ2K
 
     /// <summary>
     /// Represents a bitmap image source.
+    /// Represents an image source from a <see cref="System.Drawing.Bitmap"/>.
     /// </summary>
     internal class BitmapImageSource : PortableImageSource
     {

@@ -9,6 +9,7 @@ namespace CrystalFrost.Assets.Mesh
 {
     /// <summary>
     /// Defines the interface for a mesh decoder.
+    /// Defines an interface for decoding mesh assets.
     /// </summary>
     public interface IMeshDecoder
     {
@@ -21,6 +22,7 @@ namespace CrystalFrost.Assets.Mesh
 
     /// <summary>
     /// Decodes meshes.
+    /// Decodes mesh assets from their raw format into a format usable by Unity.
     /// </summary>
     public class MeshDecoder : IMeshDecoder
     {
@@ -30,12 +32,17 @@ namespace CrystalFrost.Assets.Mesh
         /// Initializes a new instance of the <see cref="MeshDecoder"/> class.
         /// </summary>
         /// <param name="readyMeshQueue">The queue to which decoded meshes will be added.</param>
+        /// <param name="readyMeshQueue">The queue for decoded meshes.</param>
         public MeshDecoder(IDecodedMeshQueue readyMeshQueue)
         {
             _readyMeshQueue = readyMeshQueue;
         }
 
         /// <inheritdoc/>
+        /// <summary>
+        /// Decodes the specified mesh request and enqueues it when ready.
+        /// </summary>
+        /// <param name="request">The mesh request to decode.</param>
         public void Decode(MeshRequest request)
         {
 			/*

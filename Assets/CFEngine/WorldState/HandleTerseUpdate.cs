@@ -30,6 +30,9 @@ namespace CrystalFrost.WorldState
 		/// <param name="log">A logger for logging messages.</param>
 		/// <param name="client">The GridClient.</param>
 		/// <param name="world">The world.</param>
+		/// <param name="log">The logger for recording messages.</param>
+		/// <param name="client">The grid client.</param>
+		/// <param name="world">The world state.</param>
 		public HandleTerseUpdate(
 			ILogger<HandleTerseUpdate> log,
 			GridClient client,

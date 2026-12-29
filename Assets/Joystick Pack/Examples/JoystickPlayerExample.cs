@@ -4,6 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// An example of a player that can be controlled with a joystick.
+/// An example of a player character that can be controlled by a joystick.
 /// </summary>
 public class JoystickPlayerExample : MonoBehaviour
 {

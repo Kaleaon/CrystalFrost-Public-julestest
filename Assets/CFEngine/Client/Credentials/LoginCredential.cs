@@ -26,6 +26,11 @@ namespace CrystalFrost.Client.Credentials
         public string Password { get; set; } = string.Empty;
         /// <summary>
         /// The last time the credential was used.
+        /// Gets or sets the login server URI.
+        /// Gets or sets the user's first name.
+        /// Gets or sets the user's last name.
+        /// Gets or sets the user's password.
+        /// Gets or sets the date and time the credential was last used.
         /// </summary>
         public DateTime LastUsed { get; set; } = DateTime.MinValue;
     }

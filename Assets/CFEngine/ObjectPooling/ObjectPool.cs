@@ -17,9 +17,13 @@ namespace CrystalFrost.ObjectPooling
 
         private float maxAge = 600f;
 
+        // Constructor to initialize the ObjectPool
         /// <summary>
         /// Initializes a new instance of the <see cref="ObjectPool"/> class.
         /// </summary>
+        /// <param name="requiredComponents">The components that objects in the pool must have.</param>
+        /// <param name="initialSize">The initial size of the pool.</param>
+        /// <param name="poolParentObject">The parent object for all pooled objects.</param>
         /// <param name="requiredComponents">An array of component types that all pooled objects must have.</param>
         /// <param name="initialSize">The initial number of objects to create in the pool.</param>
         /// <param name="poolParentObject">The parent GameObject under which all pooled objects will be organized.</param>
@@ -36,8 +40,11 @@ namespace CrystalFrost.ObjectPooling
         }
 
         /// <summary>
-        /// Acquires an object from the pool, creating a new one if necessary.
+        /// Acquires an object from the pool.
         /// </summary>
+        /// <param name="deallocationLogic">The deallocation logic for the object.</param>
+        /// <returns>The acquired object.</returns>
+        /// Acquires an object from the pool, creating a new one if necessary.
         /// <param name="deallocationLogic">The logic that determines when the object should be returned to the pool.</param>
         /// <returns>An active GameObject from the pool.</returns>
         public GameObject AcquireObject(IPoolObjectDeallocationLogic deallocationLogic)
@@ -115,8 +122,10 @@ namespace CrystalFrost.ObjectPooling
         }
 
         /// <summary>
-        /// Deallocates an object and returns it to the pool using its unique identifier.
+        /// Deallocates an object from the pool by its UID.
         /// </summary>
+        /// <param name="uid">The UID of the object to deallocate.</param>
+        /// Deallocates an object and returns it to the pool using its unique identifier.
         /// <param name="uid">The unique identifier of the object to deallocate.</param>
         public void DeallocateObject(string uid)
         {            
@@ -133,6 +142,7 @@ namespace CrystalFrost.ObjectPooling
         }
 
         /// <summary>
+        /// Deallocates an object from the pool by its GameObject reference.
         /// Deallocates an object and returns it to the pool using its GameObject reference.
         /// </summary>
         /// <param name="obj">The GameObject to deallocate.</param>
@@ -148,6 +158,9 @@ namespace CrystalFrost.ObjectPooling
             this.DeallocateObject(manager.UID);
         }
 
+        /// <summary>
+        /// Updates the pooled objects on the main thread.
+        /// </summary>
         public void UpdatePoolObjectsOnMainThread()
         {
             // go through all objects in deletion queue and Destroy them
@@ -166,6 +179,7 @@ namespace CrystalFrost.ObjectPooling
         }
 
         /// <summary>
+        /// Updates the pooled objects.
         /// Updates the state of all active objects in the pool.
         /// </summary>
         public void UpdatePoolObjects()
@@ -191,6 +205,7 @@ namespace CrystalFrost.ObjectPooling
         }
 
         /// <summary>
+        /// Updates the size of the pool by removing objects that have exceeded their maximum age.
         /// Updates the pool size by removing objects that have exceeded their maximum age.
         /// </summary>
         public void UpdatePoolSize()

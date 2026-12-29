@@ -25,6 +25,7 @@ namespace CrystalFrost.Assets
 	}
 
 	/// <summary>
+	/// Manages textures.
 	/// Manages the entire lifecycle of texture assets, from requesting and downloading to decoding and caching.
 	/// </summary>
 	public class TextureManager : ITextureManager, IDisposable
@@ -32,6 +33,7 @@ namespace CrystalFrost.Assets
 		private readonly ILogger<TextureManager> _log;
 		private readonly ITextureRequestQueue _textureRequests;
 
+		/// <inheritdoc/>
 		public IReadyTextureQueue ReadyTextures { get; }
 
 		private readonly ITextureDecodeWorker _decodeWorker;
@@ -44,6 +46,12 @@ namespace CrystalFrost.Assets
 		/// <summary>
 		/// Initializes a new instance of the <see cref="TextureManager"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
+		/// <param name="readyTextureQueue">A queue of ready textures.</param>
+		/// <param name="textureRequests">A queue of texture requests.</param>
+		/// <param name="decodeWorker">The worker that decodes textures.</param>
+		/// <param name="downloadWorker">The worker that downloads textures.</param>
+		/// <param name="textureCache">The texture cache.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		/// <param name="readyTextureQueue">The queue for ready textures.</param>
 		/// <param name="textureRequests">The queue for texture requests.</param>
@@ -81,12 +89,14 @@ namespace CrystalFrost.Assets
 			_log.PendingTextureRemoved(decoded.UUID);
 		}
 
+		/// <inheritdoc/>
 		public void RequestImage(UUID uuid)
 		{
 			_log.TextureRequested(uuid);
 			_textureRequests.Enqueue(uuid);
 		}
 
+		/// <inheritdoc/>
 		public void Dispose()
 		{
 			_decodeWorker.Dispose();

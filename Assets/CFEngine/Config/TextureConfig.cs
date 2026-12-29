@@ -9,18 +9,24 @@ namespace CrystalFrost.Config
 	/// </summary>
     public class TextureConfig
     {
+        /// <summary>
+        /// The name of the configuration subsection.
+        /// </summary>
         public const string subsectionName = "Textures";
 		//Todo: is better to cache path is grid specific to prevent conflict of same assetID
 		private readonly string cachePath = Path.Combine(Application.persistentDataPath, "assettexture");
 
-		/// <summary>
-		/// Gets or sets a value indicating whether texture caching is allowed.
-		/// </summary>
+        /// <summary>
+        /// Whether caching is allowed.
+        /// </summary>
 		public bool isCachingAllowed { get; set; } = true;
 
-		/// <summary>
+        /// <summary>
+        /// Gets the path to the cache.
+        /// </summary>
+        /// <returns>The path to the cache.</returns>
+		/// Gets or sets a value indicating whether texture caching is allowed.
 		/// Gets the full path to the texture cache directory.
-		/// </summary>
 		/// <returns>The texture cache path.</returns>
 		public string getCachePath()
 		{

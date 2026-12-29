@@ -9,11 +9,13 @@ namespace CrystalFrost.Assets.Animation
 {
 
 	/// <summary>
+	/// Defines the interface for a worker that decodes animations.
 	/// Defines an interface for a background worker that decodes animation assets.
 	/// </summary>
 	public interface IAnimationDecodeWorker : IDisposable { }
 
 	/// <summary>
+	/// A background worker that decodes animations.
 	/// A background worker that decodes downloaded animation assets.
 	/// </summary>
 	public class AnimationDecodeWorker : BackgroundWorker, IAnimationDecodeWorker
@@ -26,6 +28,12 @@ namespace CrystalFrost.Assets.Animation
 		/// <summary>
 		/// Initializes a new instance of the <see cref="AnimationDecodeWorker"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
+		/// <param name="runningIndicator">A signal that indicates that the application is shutting down.</param>
+		/// <param name="downloadedAnimationQueue">A queue of downloaded animations to be decoded.</param>
+		/// <param name="readyAnimationQueue">A queue of decoded animations.</param>
+		/// <param name="AnimationDecoder">The animation decoder to use.</param>
+		/// <param name="AnimationConfig">The configuration for animations.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		/// <param name="runningIndicator">The provider for shutdown signals.</param>
 		/// <param name="downloadedAnimationQueue">The queue for downloaded animations.</param>

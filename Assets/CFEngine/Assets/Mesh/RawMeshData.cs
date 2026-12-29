@@ -13,6 +13,7 @@ namespace CrystalFrost.Assets.Mesh
         /// </summary>
         public Vector3[] vertices;
         /// <summary>
+        /// The UVs of the mesh.
         /// The texture coordinates of the mesh.
         /// </summary>
         public Vector2[] uvs;
@@ -21,24 +22,28 @@ namespace CrystalFrost.Assets.Mesh
         /// </summary>
         public Vector3[] normals;
         /// <summary>
-        /// The triangle indices of the mesh.
+        /// The indices of the mesh.
         /// </summary>
         public ushort[] indices;
-		/// <summary>
-		/// The bone weights of the mesh.
-		/// </summary>
+        /// <summary>
+        /// The bone weights of the mesh.
+        /// </summary>
 		public BoneWeight[] boneWeights;
-		/// <summary>
+        /// <summary>
+        /// Whether the mesh is skinned.
+        /// </summary>
+        /// The triangle indices of the mesh.
 		/// A flag indicating whether the mesh is skinned.
-		/// </summary>
 		public bool isSkinned = false;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="RawMeshData"/> class.
         /// </summary>
         /// <param name="vertices">The vertices of the mesh.</param>
-        /// <param name="uvs">The texture coordinates of the mesh.</param>
+        /// <param name="uvs">The UVs of the mesh.</param>
         /// <param name="normals">The normals of the mesh.</param>
+        /// <param name="indices">The indices of the mesh.</param>
+        /// <param name="uvs">The texture coordinates of the mesh.</param>
         /// <param name="indices">The triangle indices of the mesh.</param>
         public RawMeshData(Vector3[] vertices, Vector2[] uvs, Vector3[] normals, ushort[] indices)
         {

@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEditor;
 
 /// <summary>
+/// Post-processes the generated C# project files.
 /// Post-processes the generated C# project files to fix T4 template references.
 /// </summary>
 public class CSProjPostProcessor : AssetPostprocessor {

@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
+/// An editor window for bundling selected objects into a prefab.
 /// An editor window for bundling selected GameObjects into a prefab, including their meshes, materials, and textures.
 /// </summary>
 public class ObjectBundler : EditorWindow

@@ -26,8 +26,10 @@ public class JoystickSetterExample : MonoBehaviour
     public Sprite[] axisSprites;
 
     /// <summary>
-    /// Changes the mode of the joystick.
+    /// Called when the mode of the joystick is changed.
     /// </summary>
+    /// <param name="index">The index of the new mode.</param>
+    /// Changes the mode of the joystick.
     /// <param name="index">The index of the mode to change to.</param>
     public void ModeChanged(int index)
     {
@@ -48,8 +50,10 @@ public class JoystickSetterExample : MonoBehaviour
     }
 
     /// <summary>
-    /// Changes the axis options of the joystick.
+    /// Called when the axis options of the joystick are changed.
     /// </summary>
+    /// <param name="index">The index of the new axis options.</param>
+    /// Changes the axis options of the joystick.
     /// <param name="index">The index of the axis option to change to.</param>
     public void AxisChanged(int index)
     {
@@ -73,8 +77,10 @@ public class JoystickSetterExample : MonoBehaviour
     }
 
     /// <summary>
-    /// Sets whether the joystick should snap to the X axis.
+    /// Called when the snap X property of the joystick is changed.
     /// </summary>
+    /// <param name="value">The new value of the snap X property.</param>
+    /// Sets whether the joystick should snap to the X axis.
     /// <param name="value">True to snap, false otherwise.</param>
     public void SnapX(bool value)
     {
@@ -82,8 +88,10 @@ public class JoystickSetterExample : MonoBehaviour
     }
 
     /// <summary>
-    /// Sets whether the joystick should snap to the Y axis.
+    /// Called when the snap Y property of the joystick is changed.
     /// </summary>
+    /// <param name="value">The new value of the snap Y property.</param>
+    /// Sets whether the joystick should snap to the Y axis.
     /// <param name="value">True to snap, false otherwise.</param>
     public void SnapY(bool value)
     {

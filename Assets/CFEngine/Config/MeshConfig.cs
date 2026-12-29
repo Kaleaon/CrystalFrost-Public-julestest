@@ -8,18 +8,24 @@ namespace CrystalFrost.Config
 	/// </summary>
     public class MeshConfig
     {
+        /// <summary>
+        /// The name of the configuration subsection.
+        /// </summary>
         public const string subsectionName = "Meshes";
 		//Todo: is better to cache path is grid specific to prevent conflict of same assetID
 		private readonly string cachePath = Path.Combine(Application.persistentDataPath, "assetmesh");
 
-		/// <summary>
-		/// Gets or sets a value indicating whether mesh caching is allowed.
-		/// </summary>
+        /// <summary>
+        /// Whether caching is allowed.
+        /// </summary>
 		public bool isCachingAllowed { get; set; } = true;
 
-		/// <summary>
+        /// <summary>
+        /// Gets the path to the cache.
+        /// </summary>
+        /// <returns>The path to the cache.</returns>
+		/// Gets or sets a value indicating whether mesh caching is allowed.
 		/// Gets the full path to the mesh cache directory.
-		/// </summary>
 		/// <returns>The mesh cache path.</returns>
 		public string GetCachePath()
 		{

@@ -23,6 +23,10 @@ namespace CrystalFrost.Lib
         /// <summary>
         /// Initializes a new instance of the <see cref="BackgroundWorker"/> class.
         /// </summary>
+        /// <param name="name">The name of the worker.</param>
+        /// <param name="targetConcurrency">The target number of concurrent tasks.</param>
+        /// <param name="log">A logger for logging messages.</param>
+        /// <param name="runningIndicator">A signal that indicates that the application is shutting down.</param>
         /// <param name="name">The name of the worker, used for logging.</param>
         /// <param name="targetConcurrency">The desired number of concurrent tasks.</param>
         /// <param name="log">The logger for recording messages.</param>
@@ -40,6 +44,7 @@ namespace CrystalFrost.Lib
 			_targetConcurrency = targetConcurrency == 0 ? Math.Max(Environment.ProcessorCount / 2, 1) : targetConcurrency;
         }
 
+        /// <inheritdoc/>
         /// <summary>
         /// Releases all resources used by the <see cref="BackgroundWorker"/> object.
         /// </summary>

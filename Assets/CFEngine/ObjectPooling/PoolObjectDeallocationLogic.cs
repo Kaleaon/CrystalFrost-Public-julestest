@@ -3,6 +3,7 @@ using System;
 namespace CrystalFrost.ObjectPooling
 {
     /// <summary>
+    /// Defines the interface for the logic that determines when a pooled object should be deallocated.
     /// Defines the logic for determining when a pooled object should be deallocated.
     /// </summary>
     public interface IPoolObjectDeallocationLogic
@@ -16,11 +17,13 @@ namespace CrystalFrost.ObjectPooling
 
 
     /// <summary>
+    /// Deallocation logic based on the age of the object.
     /// An implementation of <see cref="IPoolObjectDeallocationLogic"/> that deallocates objects based on their age.
     /// </summary>
     public class AgeBasedDeallocationLogic : IPoolObjectDeallocationLogic
     {
         /// <summary>
+        /// The maximum age of the object in seconds.
         /// Gets or sets the maximum age of the object in seconds before it requires deallocation.
         /// </summary>
         public float MaxAge { get; set; } = 10f;
@@ -35,6 +38,7 @@ namespace CrystalFrost.ObjectPooling
             startingTime =  DateTime.Now;
         }
 
+        /// <inheritdoc/>
         /// <summary>
         /// Determines whether the object's age has exceeded the maximum allowed age.
         /// </summary>

@@ -5,6 +5,7 @@ using System;
 namespace CrystalFrost.Logging
 {
 	/// <summary>
+	/// A basic file logger.
 	/// Implements a simple file logger that writes log messages to a file.
 	/// </summary>
 	public class BasicFileLogger : ILogger
@@ -18,6 +19,9 @@ namespace CrystalFrost.Logging
 		/// <summary>
 		/// Initializes a new instance of the <see cref="BasicFileLogger"/> class.
 		/// </summary>
+		/// <param name="categoryName">The name of the category.</param>
+		/// <param name="configuration">The configuration.</param>
+		/// <param name="writer">The log file writer.</param>
 		/// <param name="categoryName">The category name for messages produced by the logger.</param>
 		/// <param name="configuration">The application configuration.</param>
 		/// <param name="writer">The file writer to use for logging.</param>
@@ -44,6 +48,7 @@ namespace CrystalFrost.Logging
 			_writer = writer;
 		}
 
+		/// <inheritdoc/>
 		/// <summary>
 		/// Begins a logical operation scope.
 		/// </summary>
@@ -56,6 +61,7 @@ namespace CrystalFrost.Logging
 			return default;
 		}
 
+		/// <inheritdoc/>
 		/// <summary>
 		/// Checks if the given <paramref name="logLevel"/> is enabled.
 		/// </summary>
@@ -66,6 +72,7 @@ namespace CrystalFrost.Logging
 			return logLevel >= _logLevel;
 		}
 
+		/// <inheritdoc/>
 		/// <summary>
 		/// Writes a log entry.
 		/// </summary>

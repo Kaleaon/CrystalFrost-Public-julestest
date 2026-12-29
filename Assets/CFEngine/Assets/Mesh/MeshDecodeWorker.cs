@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 namespace CrystalFrost.Assets.Mesh
 {
 	/// <summary>
+	/// Defines the interface for a worker that decodes meshes.
 	/// Defines an interface for a background worker that decodes mesh assets.
 	/// </summary>
 	public interface IMeshDecodeWorker : IDisposable
@@ -16,6 +17,7 @@ namespace CrystalFrost.Assets.Mesh
 	}
 
 	/// <summary>
+	/// A background worker that decodes meshes.
 	/// A background worker that decodes downloaded mesh assets.
 	/// </summary>
 	public class MeshDecodeWorker : BackgroundWorker, IMeshDecodeWorker
@@ -28,6 +30,12 @@ namespace CrystalFrost.Assets.Mesh
 		/// <summary>
 		/// Initializes a new instance of the <see cref="MeshDecodeWorker"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
+		/// <param name="runningIndicator">A signal that indicates that the application is shutting down.</param>
+		/// <param name="downloadedMeshQueue">A queue of downloaded meshes to be decoded.</param>
+		/// <param name="readyMeshQueue">A queue of decoded meshes.</param>
+		/// <param name="meshDecoder">The mesh decoder to use.</param>
+		/// <param name="meshConfig">The configuration for meshes.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		/// <param name="runningIndicator">The provider for shutdown signals.</param>
 		/// <param name="downloadedMeshQueue">The queue for downloaded meshes.</param>

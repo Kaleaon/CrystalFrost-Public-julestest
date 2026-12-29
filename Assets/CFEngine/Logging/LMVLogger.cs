@@ -4,11 +4,13 @@ using System;
 namespace CrystalFrost.Logging
 {
 	/// <summary>
+	/// Defines the interface for a logger that captures log messages from the LibMetaverse library.
 	/// Defines an interface for a logger that captures messages from the OpenMetaverse library.
 	/// </summary>
 	public interface ILMVLogger : IDisposable { }
 
 	/// <summary>
+	/// A logger that captures log messages from the LibMetaverse library.
 	/// Implements a logger that captures and forwards log messages from the OpenMetaverse library.
 	/// </summary>
 	public class LMVLogger : ILMVLogger
@@ -18,6 +20,7 @@ namespace CrystalFrost.Logging
 		/// <summary>
 		/// Initializes a new instance of the <see cref="LMVLogger"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
 		/// <param name="log">The logger to forward messages to.</param>
 		public LMVLogger(ILogger<LMVLogger> log)
 		{
@@ -46,6 +49,7 @@ namespace CrystalFrost.Logging
 			}
 		}
 
+		/// <inheritdoc/>
 		/// <summary>
 		/// Releases all resources used by the <see cref="LMVLogger"/> object.
 		/// </summary>

@@ -14,7 +14,9 @@ namespace CrystalFrost.ObjectPooling
         // add more object pool names here
     }
 
+    // Define an interface for object pooling service
     /// <summary>
+    /// Defines the interface for an object pooling service.
     /// Defines the interface for the object pooling service.
     /// </summary>
     public interface IObjectPoolingService
@@ -26,6 +28,9 @@ namespace CrystalFrost.ObjectPooling
         /// <summary>
         /// Acquires an object from the specified pool.
         /// </summary>
+        /// <param name="poolName">The name of the pool to acquire the object from.</param>
+        /// <param name="deallocationLogic">The deallocation logic for the object.</param>
+        /// <returns>The acquired object.</returns>
         /// <param name="poolName">The name of the pool to acquire from.</param>
         /// <param name="deallocationLogic">The logic for deallocating the object.</param>
         /// <returns>A GameObject from the pool.</returns>
@@ -33,6 +38,7 @@ namespace CrystalFrost.ObjectPooling
     }
 
     /// <summary>
+    /// Provides an object pooling service.
     /// Implements a service for managing multiple object pools.
     /// </summary>
     public class ObjectPoolingService : IObjectPoolingService
@@ -52,6 +58,7 @@ namespace CrystalFrost.ObjectPooling
         // Interval (in seconds) for updating object pools in the worker thread
         private float poolObjectManagerThreadInterval = 5.0f;
 
+        /// <inheritdoc/>
         /// <summary>
         /// Initializes the object pooling service and creates default pools.
         /// </summary>
@@ -96,6 +103,7 @@ namespace CrystalFrost.ObjectPooling
             }
         }
 
+        /// <inheritdoc/>
         /// <summary>
         /// Acquires an object from the specified pool.
         /// </summary>
@@ -115,8 +123,11 @@ namespace CrystalFrost.ObjectPooling
         }
 
         /// <summary>
-        /// Deallocates an object and returns it to the specified pool.
+        /// Deallocates an object to the specified pool.
         /// </summary>
+        /// <param name="poolName">The name of the pool to deallocate the object to.</param>
+        /// <param name="gameObject">The object to deallocate.</param>
+        /// Deallocates an object and returns it to the specified pool.
         /// <param name="poolName">The name of the pool to return the object to.</param>
         /// <param name="gameObject">The GameObject to deallocate.</param>
         public void DeallocateObject(ObjectPoolName poolName, GameObject gameObject)

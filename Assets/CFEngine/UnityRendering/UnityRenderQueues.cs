@@ -8,6 +8,7 @@ namespace CrystalFrost.UnityRendering
 	/// and has decided that are ready for the render thread to initialize.
 	/// </summary>
 	public interface INewSimObjectQueue : IConcurrentQueue<SimObject> { }
+	/// <inheritdoc/>
 
 	/// <summary>
 	/// Implements a thread-safe queue for new <see cref="SimObject"/> instances
@@ -25,6 +26,7 @@ namespace CrystalFrost.UnityRendering
 	/// the vertex data can be generated from from the PrimData.
 	/// </remarks>
 	public interface ISceneObjectsNeedingRenderersQueue : IConcurrentQueue<SceneObject> { }
+	/// <inheritdoc/>
 
 	/// <summary>
 	/// Implements a thread-safe queue for <see cref="SceneObject"/> instances

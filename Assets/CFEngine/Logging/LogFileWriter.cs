@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 namespace CrystalFrost.Logging
 {
 	/// <summary>
+	/// Defines the interface for a log file writer.
 	/// Defines an interface for a log file writer.
 	/// </summary>
 	public interface ILogFileWriter
@@ -17,6 +18,9 @@ namespace CrystalFrost.Logging
 		/// <summary>
 		/// Enqueues a log message to be written to the file.
 		/// </summary>
+		/// <param name="eventId">The event ID.</param>
+		/// <param name="level">The log level.</param>
+		/// <param name="message">The message to write.</param>
 		/// <param name="eventId">The event ID associated with the log entry.</param>
 		/// <param name="level">The level of the log entry.</param>
 		/// <param name="message">The log message.</param>
@@ -24,6 +28,7 @@ namespace CrystalFrost.Logging
 	}
 
 	/// <summary>
+	/// Writes log messages to a file.
 	/// Implements a log file writer that asynchronously writes log messages to a file.
 	/// </summary>
 	public class LogFileWriter : ILogFileWriter
@@ -125,6 +130,7 @@ namespace CrystalFrost.Logging
 			};
 		}
 
+		/// <inheritdoc/>
 		/// <summary>
 		/// Enqueues a log message to be written to the file and starts the writer task if not running.
 		/// </summary>

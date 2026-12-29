@@ -12,6 +12,7 @@ namespace CrystalFrost.Assets.Textures.CSJ2K
 {
 
     /// <summary>
+    /// Represents a bitmap image source.
     /// Represents an image source from a <see cref="System.Drawing.Bitmap"/>.
     /// </summary>
     internal class BitmapImageSource : PortableImageSource
@@ -27,6 +28,11 @@ namespace CrystalFrost.Assets.Textures.CSJ2K
         {
         }
 
+        /// <summary>
+        /// Creates a new <see cref="BitmapImageSource"/> from the specified image object.
+        /// </summary>
+        /// <param name="imageObject">The image object to create the source from.</param>
+        /// <returns>A new <see cref="BitmapImageSource"/>.</returns>
         internal static BlkImgDataSrc Create(object imageObject)
         {
             var bitmap = imageObject as Bitmap;

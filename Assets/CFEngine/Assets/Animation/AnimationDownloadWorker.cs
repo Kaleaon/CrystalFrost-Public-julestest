@@ -11,10 +11,12 @@ using CrystalFrost.Config;
 namespace CrystalFrost.Assets.Animation
 {
 	/// <summary>
-	/// Defines an interface for a background worker that downloads animation assets.
+	/// Defines the interface for a worker that downloads animations.
 	/// </summary>
 	public interface IAnimationDownloadWorker : IDisposable { }
 	/// <summary>
+	/// A background worker that downloads animations.
+	/// Defines an interface for a background worker that downloads animation assets.
 	/// A background worker that downloads animation assets from the grid.
 	/// </summary>
 	public class AnimationDownloadWorker : BackgroundWorker, IAnimationDownloadWorker
@@ -28,6 +30,12 @@ namespace CrystalFrost.Assets.Animation
 		/// <summary>
 		/// Initializes a new instance of the <see cref="AnimationDownloadWorker"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
+		/// <param name="runningIndicator">A signal that indicates that the application is shutting down.</param>
+		/// <param name="client">The GridClient to use for downloading.</param>
+		/// <param name="downloadedAnimationQueue">A queue of downloaded animations.</param>
+		/// <param name="downloadRequestQueue">A queue of animations to be downloaded.</param>
+		/// <param name="AnimationConfig">The configuration for animations.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		/// <param name="runningIndicator">The provider for shutdown signals.</param>
 		/// <param name="client">The grid client.</param>

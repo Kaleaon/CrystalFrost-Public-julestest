@@ -16,11 +16,13 @@ using UnityEngine;
 namespace CrystalFrost.Assets.Mesh
 {
 	/// <summary>
+	/// Defines the interface for a worker that downloads meshes.
 	/// Defines an interface for a background worker that downloads mesh assets.
 	/// </summary>
 	public interface IMeshDownloadWorker : IDisposable { }
 
 	/// <summary>
+	/// A background worker that downloads meshes.
 	/// A background worker that downloads mesh assets from the grid.
 	/// </summary>
 	public class MeshDownloadWorker : BackgroundWorker, IMeshDownloadWorker
@@ -34,6 +36,12 @@ namespace CrystalFrost.Assets.Mesh
 		/// <summary>
 		/// Initializes a new instance of the <see cref="MeshDownloadWorker"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
+		/// <param name="runningIndicator">A signal that indicates that the application is shutting down.</param>
+		/// <param name="client">The GridClient to use for downloading.</param>
+		/// <param name="downloadedMeshQueue">A queue of downloaded meshes.</param>
+		/// <param name="downloadRequestQueue">A queue of meshes to be downloaded.</param>
+		/// <param name="meshConfig">The configuration for meshes.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		/// <param name="runningIndicator">The provider for shutdown signals.</param>
 		/// <param name="client">The grid client.</param>

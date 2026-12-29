@@ -13,11 +13,13 @@ using OpenMetaverse.Assets;
 namespace CrystalFrost.Assets
 {
 	/// <summary>
+	/// Defines the interface for a worker that decodes textures.
 	/// Defines an interface for a background worker that decodes texture assets.
 	/// </summary>
 	public interface ITextureDecodeWorker : IDisposable { }
 
 	/// <summary>
+	/// A background worker that decodes textures.
 	/// A background worker that decodes downloaded texture assets.
 	/// </summary>
 	public class TextureDecodeWorker : BackgroundWorker, ITextureDecodeWorker
@@ -30,6 +32,12 @@ namespace CrystalFrost.Assets
 		/// <summary>
 		/// Initializes a new instance of the <see cref="TextureDecodeWorker"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
+		/// <param name="runningIndicator">A signal that indicates that the application is shutting down.</param>
+		/// <param name="decoder">The texture decoder to use.</param>
+		/// <param name="readyTextureQueue">A queue of decoded textures.</param>
+		/// <param name="downloadedTextureQueue">A queue of downloaded textures to be decoded.</param>
+		/// <param name="textureConfig">The configuration for textures.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		/// <param name="runningIndicator">The provider for shutdown signals.</param>
 		/// <param name="decoder">The texture decoder.</param>

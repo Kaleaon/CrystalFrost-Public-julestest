@@ -9,6 +9,7 @@ using CrystalFrost.Timing;
 namespace CrystalFrost.Assets.Textures.CSJ2K
 {
     /// <summary>
+    /// A texture decoder that uses the CSJ2K library.
     /// A texture decoder that uses the CSJ2K library to decode JPEG2000 textures.
     /// </summary>
     public class CSJ2KTextureDecoder : ITextureDecoder
@@ -18,6 +19,7 @@ namespace CrystalFrost.Assets.Textures.CSJ2K
         /// <summary>
         /// Initializes a new instance of the <see cref="CSJ2KTextureDecoder"/> class.
         /// </summary>
+        /// <param name="log">A logger for logging messages.</param>
         /// <param name="log">The logger for recording messages.</param>
         public CSJ2KTextureDecoder(
             ILogger<CSJ2KTextureDecoder> log)
@@ -25,6 +27,7 @@ namespace CrystalFrost.Assets.Textures.CSJ2K
             _log = log;
         }
 
+        /// <inheritdoc/>
         /// <summary>
         /// Decodes a JPEG2000 texture asset.
         /// </summary>
@@ -36,8 +39,11 @@ namespace CrystalFrost.Assets.Textures.CSJ2K
         }
 
         /// <summary>
-        /// Decodes a JPEG2000 texture asset.
+        /// Decodes a texture using the CSJ2K library.
         /// </summary>
+        /// <param name="texture">The texture to decode.</param>
+        /// <returns>The decoded texture.</returns>
+        /// Decodes a JPEG2000 texture asset.
         /// <param name="texture">The texture asset to decode.</param>
         /// <returns>A task that represents the asynchronous decode operation. The task result contains the decoded texture.</returns>
         public Task<DecodedTexture> DecodeImpl(AssetTexture texture)

@@ -10,6 +10,7 @@ using UnityColor4 = UnityEngine.Color;
 namespace CrystalFrost.Extensions
 {
     /// <summary>
+    /// Provides extension methods for converting between OpenMetaverse and Unity types.
     /// Provides extension methods for converting between OpenMetaverse and Unity data types.
     /// </summary>
     public static class Extensions

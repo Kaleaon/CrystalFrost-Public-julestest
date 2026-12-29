@@ -8,6 +8,7 @@ namespace CrystalFrost.ObjectPooling
     public partial class ObjectPool 
     {
         /// <summary>
+        /// Manages a pooled object.
         /// Manages the lifecycle of a pooled object, including its allocation, deallocation, and updates.
         /// </summary>
         public class PoolObjectManager : MonoBehaviour
@@ -18,18 +19,38 @@ namespace CrystalFrost.ObjectPooling
             private bool isActivated = false;
             private float updationTime = 0f;
             private string uid = null;
+            /// <summary>
+            /// The time the object was created.
+            /// </summary>
             public float CreationTime => updationTime;
+            /// <summary>
+            /// Whether the object is activated.
+            /// </summary>
             public bool IsActivated => isActivated;
+            /// <summary>
+            /// The age of the object.
+            /// </summary>
             public float Age => Time.time - updationTime; // returns age of object alive when its alive or age of object dead when its dead
 
+            /// <summary>
+            /// The unique ID of the object.
+            /// </summary>
             public string UID { get => uid; set => uid = value;}
+            /// <summary>
+            /// The required components for the object.
+            /// </summary>
             public Type[] RequiredComponents { set => requiredComponents = value; }
+            /// <summary>
+            /// The object pool that this object belongs to.
+            /// </summary>
             public ObjectPool Pool { set => pool = value; }
             private bool requiresDeallocationCall = false;
 
             /// <summary>
-            /// Activates the pooled object and assigns its deallocation logic.
+            /// Allocates the object and assigns deallocation logic.
             /// </summary>
+            /// <param name="deallocationLogic">The deallocation logic to use.</param>
+            /// Activates the pooled object and assigns its deallocation logic.
             /// <param name="deallocationLogic">The logic to determine when the object should be deallocated.</param>
             public void AllocateSelf(IPoolObjectDeallocationLogic deallocationLogic)
             {
@@ -43,6 +64,7 @@ namespace CrystalFrost.ObjectPooling
             }
 
             /// <summary>
+            /// Updates the object, checking if it requires deallocation.
             /// Updates the object's state and checks if it requires deallocation.
             /// </summary>
             public void UpdateObject()
@@ -63,8 +85,10 @@ namespace CrystalFrost.ObjectPooling
             }
 
             /// <summary>
-            /// Sets the deallocation logic for the pooled object.
+            /// Sets the deallocation logic for the object.
             /// </summary>
+            /// <param name="deallocationLogic">The deallocation logic to use.</param>
+            /// Sets the deallocation logic for the pooled object.
             /// <param name="deallocationLogic">The deallocation logic to assign.</param>
             public void SetDeallocationLogic(IPoolObjectDeallocationLogic deallocationLogic)
             {
@@ -72,6 +96,7 @@ namespace CrystalFrost.ObjectPooling
             }
 
             /// <summary>
+            /// Deallocates the object and performs cleanup.
             /// Deactivates the object, returns it to the pool, and performs necessary cleanup.
             /// </summary>
             public void DeallocateSelf()

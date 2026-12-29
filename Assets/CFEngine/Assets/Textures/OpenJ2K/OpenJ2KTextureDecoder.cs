@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 namespace CrystalFrost.Assets.Textures.OpenJ2K
 {
     /// <summary>
+    /// A texture decoder that uses the OpenJ2K library.
     /// A texture decoder that uses the OpenJPEG library to decode JPEG2000 textures.
     /// </summary>
     public class OpenJ2KTextureDecoder : ITextureDecoder
@@ -18,6 +19,8 @@ namespace CrystalFrost.Assets.Textures.OpenJ2K
         /// <summary>
         /// Initializes a new instance of the <see cref="OpenJ2KTextureDecoder"/> class.
         /// </summary>
+        /// <param name="log">A logger for logging messages.</param>
+        /// <param name="tgaReader">A TGA reader.</param>
         /// <param name="log">The logger for recording messages.</param>
         /// <param name="tgaReader">The TGA reader for converting decoded textures.</param>
         public OpenJ2KTextureDecoder(
@@ -28,6 +31,7 @@ namespace CrystalFrost.Assets.Textures.OpenJ2K
             _tgaReader = tgaReader;
         }
 
+        /// <inheritdoc/>
         /// <summary>
         /// Decodes a JPEG2000 texture asset.
         /// </summary>

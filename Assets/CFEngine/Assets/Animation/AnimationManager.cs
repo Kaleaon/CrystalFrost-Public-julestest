@@ -4,20 +4,26 @@ using System;
 
 namespace CrystalFrost.Assets.Animation
 {
+
 	/// <summary>
+	/// Defines the interface for an animation manager.
 	/// Defines an interface for a manager that handles animation assets.
 	/// </summary>
 	public interface IAnimationManager : IDisposable
 	{
 		/// <summary>
-		/// Requests an animation asset.
+		/// Requests an animation.
 		/// </summary>
+		/// <param name="primitive">The primitive to which the animation will be applied.</param>
+		/// <param name="animationId">The UUID of the animation to request.</param>
+		/// Requests an animation asset.
 		/// <param name="primitive">The primitive associated with the animation.</param>
 		/// <param name="animationId">The UUID of the animation asset.</param>
 		public void RequestAnimation(Primitive primitive, UUID animationId);
 	}
 
 	/// <summary>
+	/// Manages animations.
 	/// Manages the entire lifecycle of animation assets, from requesting and downloading to decoding and caching.
 	/// </summary>
 	public class AnimationManager : IAnimationManager
@@ -31,6 +37,11 @@ namespace CrystalFrost.Assets.Animation
 		/// <summary>
 		/// Initializes a new instance of the <see cref="AnimationManager"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
+		/// <param name="requestQueue">A queue of animation requests.</param>
+		/// <param name="downloadWorker">The worker that downloads animations.</param>
+		/// <param name="decodeWorker">The worker that decodes animations.</param>
+		/// <param name="animationCache">The animation cache.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		/// <param name="requestQueue">The queue for animation requests.</param>
 		/// <param name="downloadWorker">The worker for downloading animations.</param>
@@ -49,6 +60,7 @@ namespace CrystalFrost.Assets.Animation
 			this._animationCache = animationCache;
 		}
 
+		/// <inheritdoc/>
 		/// <summary>
 		/// Enqueues a request for an animation asset.
 		/// </summary>
@@ -66,6 +78,7 @@ namespace CrystalFrost.Assets.Animation
 
 		}
 
+		/// <inheritdoc/>
 		void IDisposable.Dispose()
 		{
 			_animationCache.Dispose();

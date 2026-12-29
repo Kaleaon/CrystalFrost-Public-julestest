@@ -16,11 +16,13 @@ using System.Runtime.CompilerServices;
 namespace CrystalFrost.Assets.Mesh
 {
 	/// <summary>
+	/// Defines the interface for a worker that caches meshes.
 	/// Defines an interface for a background worker that manages mesh caching.
 	/// </summary>
 	public interface IMeshCacheWorker : IDisposable { }
 
 	/// <summary>
+	/// A background worker that caches meshes.
 	/// A background worker that manages loading and saving mesh assets to a local cache.
 	/// </summary>
 	public class MeshCacheWorker : BackgroundWorker, IMeshCacheWorker
@@ -37,6 +39,14 @@ namespace CrystalFrost.Assets.Mesh
 		/// <summary>
 		/// Initializes a new instance of the <see cref="MeshCacheWorker"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
+		/// <param name="runningIndicator">A signal that indicates that the application is shutting down.</param>
+		/// <param name="aesMeshEncryptor">An encryptor for encrypting and decrypting meshes.</param>
+		/// <param name="downloaded">A queue of downloaded meshes.</param>
+		/// <param name="downloadRequestQueue">A queue of meshes to be downloaded.</param>
+		/// <param name="meshRequestQueue">A queue of meshes to be processed.</param>
+		/// <param name="downloadedCache">A queue of downloaded meshes to be cached.</param>
+		/// <param name="meshConfig">The configuration for meshes.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		/// <param name="runningIndicator">The provider for shutdown signals.</param>
 		/// <param name="aesMeshEncryptor">The encryptor for mesh data.</param>

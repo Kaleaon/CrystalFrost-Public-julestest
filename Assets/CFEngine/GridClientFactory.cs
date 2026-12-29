@@ -25,6 +25,7 @@ namespace CrystalFrost
         /// <summary>
         /// Initializes a new instance of the <see cref="GridClientFactory"/> class.
         /// </summary>
+        /// <param name="log">A logger for logging messages.</param>
         /// <param name="log">The logger for recording messages.</param>
         public GridClientFactory(ILogger<GridClientFactory> log)
         {

@@ -20,12 +20,14 @@ namespace CrystalFrost.Client.Credentials
         /// <summary>
         /// Initializes a new instance of the <see cref="WindowsCredentialsStore"/> class.
         /// </summary>
+        /// <param name="log">A logger for logging messages.</param>
         /// <param name="log">The logger for recording messages.</param>
         public WindowsCredentialsStore(ILogger<WindowsCredentialsStore> log)
         {
             _log = log;
         }
 
+        /// <inheritdoc/>
         /// <summary>
         /// Loads and decrypts login credentials from a file using the Windows Data Protection API (DPAPI).
         /// </summary>
@@ -61,6 +63,7 @@ namespace CrystalFrost.Client.Credentials
             }
         }
 
+        /// <inheritdoc/>
         /// <summary>
         /// Encrypts and saves the login credentials to a file using the Windows Data Protection API (DPAPI).
         /// </summary>

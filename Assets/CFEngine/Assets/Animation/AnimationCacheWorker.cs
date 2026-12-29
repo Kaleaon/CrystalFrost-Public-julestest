@@ -12,11 +12,13 @@ using CrystalFrost.Assets.Textures;
 namespace CrystalFrost.Assets.Animation
 {
 	/// <summary>
-	/// Defines an interface for a background worker that manages animation caching.
+	/// Defines the interface for a worker that caches animations.
 	/// </summary>
 	public interface IAnimationCacheWorker : IDisposable { }
-
 	/// <summary>
+	/// A background worker that caches animations.
+	/// Defines an interface for a background worker that manages animation caching.
+
 	/// A background worker that manages loading and saving animation assets to a local cache.
 	/// </summary>
 	public class AnimationCacheWorker : BackgroundWorker, IAnimationCacheWorker
@@ -33,6 +35,14 @@ namespace CrystalFrost.Assets.Animation
 		/// <summary>
 		/// Initializes a new instance of the <see cref="AnimationCacheWorker"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
+		/// <param name="runningIndicator">A signal that indicates that the application is shutting down.</param>
+		/// <param name="aesAnimationEncryptor">An encryptor for encrypting and decrypting animations.</param>
+		/// <param name="downloaded">A queue of downloaded animations.</param>
+		/// <param name="downloadRequestQueue">A queue of animations to be downloaded.</param>
+		/// <param name="animationRequestQueue">A queue of animations to be processed.</param>
+		/// <param name="downloadedCache">A queue of downloaded animations to be cached.</param>
+		/// <param name="animationConfig">The configuration for animations.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		/// <param name="runningIndicator">The provider for shutdown signals.</param>
 		/// <param name="aesAnimationEncryptor">The encryptor for animation data.</param>

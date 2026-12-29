@@ -8,6 +8,7 @@ using UnityEngine;
 namespace CrystalFrost.Assets.CFEngine.WorldState
 {
 	/// <summary>
+	/// Defines the interface for a handler for object block data updates.
 	/// Defines an interface for handling object data block updates from the grid.
 	/// </summary>
 	public interface IHandleObjectBlockDataUpdate
@@ -16,6 +17,7 @@ namespace CrystalFrost.Assets.CFEngine.WorldState
 	}
 
 	/// <summary>
+	/// Handles object block data updates.
 	/// Handles incoming object data block updates from the grid and updates the world state accordingly.
 	/// </summary>
 	public class HandleObjectBlockDataUpdate : IHandleObjectBlockDataUpdate, IDisposable
@@ -27,6 +29,9 @@ namespace CrystalFrost.Assets.CFEngine.WorldState
 		/// <summary>
 		/// Initializes a new instance of the <see cref="HandleObjectBlockDataUpdate"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
+		/// <param name="client">The GridClient.</param>
+		/// <param name="world">The world.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		/// <param name="client">The grid client.</param>
 		/// <param name="world">The world state.</param>
@@ -43,6 +48,7 @@ namespace CrystalFrost.Assets.CFEngine.WorldState
 			_client.Objects.ObjectDataBlockUpdate += ObjectDataBlockUpdate;
 		}
 
+		/// <inheritdoc/>
 		/// <summary>
 		/// Releases all resources used by the <see cref="HandleObjectBlockDataUpdate"/> object.
 		/// </summary>

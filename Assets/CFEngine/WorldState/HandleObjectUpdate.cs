@@ -8,6 +8,7 @@ using UnityEngine;
 namespace CrystalFrost.Assets.CFEngine.WorldState
 {
 	/// <summary>
+	/// Defines the interface for a handler for object updates.
 	/// Defines an interface for handling object updates from the grid.
 	/// </summary>
 	public interface IHandleObjectUpdate
@@ -16,6 +17,7 @@ namespace CrystalFrost.Assets.CFEngine.WorldState
 	}
 
 	/// <summary>
+	/// Handles object updates.
 	/// Handles incoming object updates from the grid and updates the world state accordingly.
 	/// </summary>
 	public class HandleObjectUpdate : IHandleObjectUpdate, IDisposable
@@ -27,6 +29,9 @@ namespace CrystalFrost.Assets.CFEngine.WorldState
 		/// <summary>
 		/// Initializes a new instance of the <see cref="HandleObjectUpdate"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
+		/// <param name="client">The GridClient.</param>
+		/// <param name="world">The world.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		/// <param name="client">The grid client.</param>
 		/// <param name="world">The world state.</param>
@@ -97,6 +102,7 @@ namespace CrystalFrost.Assets.CFEngine.WorldState
 			return existing;
 		}
 
+		/// <inheritdoc/>
 		public void Dispose()
 		{
 			_client.Objects.ObjectUpdate -= ObjectUpdate;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
+/// An example of a player that can be controlled with a joystick.
 /// An example of a player character that can be controlled by a joystick.
 /// </summary>
 public class JoystickPlayerExample : MonoBehaviour
@@ -20,6 +21,9 @@ public class JoystickPlayerExample : MonoBehaviour
     /// </summary>
     public Rigidbody rb;
 
+    /// <summary>
+    /// Called every fixed framerate frame.
+    /// </summary>
     public void FixedUpdate()
     {
         Vector3 direction = Vector3.forward * variableJoystick.Vertical + Vector3.right * variableJoystick.Horizontal;

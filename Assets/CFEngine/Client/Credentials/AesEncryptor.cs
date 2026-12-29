@@ -20,18 +20,21 @@ using CrystalFrost.Config;
 namespace CrystalFrost.Client.Credentials
 {
 	/// <summary>
+	/// Defines the interface for an AES encryptor.
 	/// Defines methods for encrypting and decrypting data using AES.
 	/// </summary>
 	public interface IAesEncryptor
 	{
 		/// <summary>
+		/// Encrypts the specified data.
 		/// Encrypts the specified byte array.
 		/// </summary>
 		/// <param name="data">The data to encrypt.</param>
 		/// <returns>The encrypted data.</returns>
 		byte[] Encrypt(byte[] data);
-
 		/// <summary>
+		/// Decrypts the specified data.
+
 		/// Decrypts the specified byte array.
 		/// </summary>
 		/// <param name="encryptedData">The data to decrypt.</param>
@@ -40,6 +43,7 @@ namespace CrystalFrost.Client.Credentials
 	}
 
 	/// <summary>
+	/// Encrypts and decrypts data using AES.
 	/// Implements AES encryption and decryption using a key derived from device-specific information.
 	/// </summary>
 	public class AesEncryptor : IAesEncryptor
@@ -52,6 +56,7 @@ namespace CrystalFrost.Client.Credentials
 		/// <summary>
 		/// Initializes a new instance of the <see cref="AesEncryptor"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		public AesEncryptor(ILogger<IAesEncryptor> log)
 		{
@@ -59,6 +64,7 @@ namespace CrystalFrost.Client.Credentials
 			_key = LoadKey();
 		}
 
+		/// <inheritdoc/>
 		/// <summary>
 		/// Encrypts data using AES with a randomly generated IV.
 		/// </summary>
@@ -87,6 +93,7 @@ namespace CrystalFrost.Client.Credentials
 			}
 		}
 
+		/// <inheritdoc/>
 		/// <summary>
 		/// Decrypts data using AES.
 		/// </summary>
@@ -168,8 +175,12 @@ namespace CrystalFrost.Client.Credentials
 		}
 
 		/// <summary>
-		/// Generates a key based on device-specific information.
+		/// Generates a key that is specific to the device.
 		/// </summary>
+		/// <param name="deviceId">The device ID.</param>
+		/// <param name="otherInfo">Other information to include in the key.</param>
+		/// <returns>The generated key.</returns>
+		/// Generates a key based on device-specific information.
 		/// <param name="deviceId">The unique identifier of the device.</param>
 		/// <param name="otherInfo">Additional information to include in the key generation.</param>
 		/// <returns>A new key derived from the provided information.</returns>
@@ -190,8 +201,11 @@ namespace CrystalFrost.Client.Credentials
 		}
 
 		/// <summary>
-		/// Generates a key based on the provided string information.
+		/// Generates a key from the specified information.
 		/// </summary>
+		/// <param name="info">The information to generate the key from.</param>
+		/// <returns>The generated key.</returns>
+		/// Generates a key based on the provided string information.
 		/// <param name="info">The string to derive the key from.</param>
 		/// <returns>A new key derived from the string.</returns>
 		public byte[] GenerateKey(string info)
@@ -210,9 +224,11 @@ namespace CrystalFrost.Client.Credentials
 		}
 
 		/// <summary>
-		/// Generates a random string of a specified length.
+		/// Generates a random string of the specified length.
 		/// </summary>
 		/// <param name="length">The length of the string to generate.</param>
+		/// <returns>The generated string.</returns>
+		/// Generates a random string of a specified length.
 		/// <returns>A random alphanumeric string.</returns>
 		public static string GenerateRandomString(int length)
 		{

@@ -7,12 +7,14 @@ using CSJ2K.Util;
 namespace CrystalFrost.Assets.Textures.CSJ2K
 {
     /// <summary>
+    /// Creates bitmap images.
     /// A factory for creating <see cref="BitmapImage"/> instances.
     /// </summary>
     public class BitmapImageCreator : IImageCreator
     {
         private static readonly IImageCreator Instance = new BitmapImageCreator();
 
+        /// <inheritdoc/>
         public bool IsDefault
         {
             get
@@ -29,6 +31,7 @@ namespace CrystalFrost.Assets.Textures.CSJ2K
             ImageFactory.Register(Instance);
         }
 
+        /// <inheritdoc/>
         /// <summary>
         /// Creates a new <see cref="BitmapImage"/> instance.
         /// </summary>
@@ -45,6 +48,7 @@ namespace CrystalFrost.Assets.Textures.CSJ2K
 #endif
         }
 
+        /// <inheritdoc/>
         /// <summary>
         /// Converts an image object to a portable image source.
         /// </summary>

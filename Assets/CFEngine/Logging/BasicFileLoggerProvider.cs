@@ -6,6 +6,7 @@ using System.Collections.Concurrent;
 namespace CrystalFrost.Logging
 {
 	/// <summary>
+	/// A provider for the basic file logger.
 	/// A provider for creating <see cref="BasicFileLogger"/> instances.
 	/// </summary>
 	public class BasicFileLoggerProvider : ILoggerProvider
@@ -17,6 +18,7 @@ namespace CrystalFrost.Logging
 		/// <summary>
 		/// Initializes a new instance of the <see cref="BasicFileLoggerProvider"/> class.
 		/// </summary>
+		/// <param name="configuration">The configuration.</param>
 		/// <param name="configuration">The configuration to use for the loggers.</param>
 		public BasicFileLoggerProvider(IConfiguration configuration) 
 		{
@@ -24,6 +26,7 @@ namespace CrystalFrost.Logging
 			_writer = new LogFileWriter();
 		}
 
+		/// <inheritdoc/>
 		/// <summary>
 		/// Creates a new <see cref="BasicFileLogger"/> instance.
 		/// </summary>
@@ -34,6 +37,7 @@ namespace CrystalFrost.Logging
 			return _loggers.GetOrAdd(categoryName, name => new BasicFileLogger(name, _configuration, _writer));
 		}
 
+		/// <inheritdoc/>
 		/// <summary>
 		/// Releases all resources used by the <see cref="BasicFileLoggerProvider"/> object.
 		/// </summary>

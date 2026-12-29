@@ -15,6 +15,9 @@ namespace CrystalFrost.WorldState
 	
 	}
 
+	/// <summary>
+	/// Handles terse object updates.
+	/// </summary>
 	public class HandleTerseUpdate : IHandleTerseUpdate, IDisposable
 	{
 		private readonly ILogger<HandleTerseUpdate> _log;
@@ -24,6 +27,9 @@ namespace CrystalFrost.WorldState
 		/// <summary>
 		/// Initializes a new instance of the <see cref="HandleTerseUpdate"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
+		/// <param name="client">The GridClient.</param>
+		/// <param name="world">The world.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		/// <param name="client">The grid client.</param>
 		/// <param name="world">The world state.</param>
@@ -91,6 +97,7 @@ namespace CrystalFrost.WorldState
 			return existing;
 		}
 
+		/// <inheritdoc/>
 		public void Dispose()
 		{
 			_client.Objects.TerseObjectUpdate -= TerseObjectUpdate;

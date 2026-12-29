@@ -12,11 +12,13 @@ using System.Diagnostics;
 namespace CrystalFrost.Assets.Textures
 {
 	/// <summary>
+	/// Defines the interface for a worker that downloads textures.
 	/// Defines an interface for a background worker that downloads texture assets.
 	/// </summary>
 	public interface ITextureDownloadWorker : IDisposable { }
 
 	/// <summary>
+	/// A background worker that downloads textures.
 	/// A background worker that downloads texture assets from the grid.
 	/// </summary>
 	public class TextureDownloadWorker : BackgroundWorker, ITextureDownloadWorker
@@ -30,6 +32,12 @@ namespace CrystalFrost.Assets.Textures
 		/// <summary>
 		/// Initializes a new instance of the <see cref="TextureDownloadWorker"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
+		/// <param name="runningIndicator">A signal that indicates that the application is shutting down.</param>
+		/// <param name="client">The GridClient to use for downloading.</param>
+		/// <param name="downloadedTextureQueue">A queue of downloaded textures.</param>
+		/// <param name="downloadRequestQueue">A queue of textures to be downloaded.</param>
+		/// <param name="textureConfig">The configuration for textures.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		/// <param name="runningIndicator">The provider for shutdown signals.</param>
 		/// <param name="client">The grid client.</param>

@@ -4,26 +4,33 @@ using System.Collections.Concurrent;
 namespace CrystalFrost.UnityRendering
 {
 	/// <summary>
+	/// Defines the interface for a collection of all scene objects.
 	/// Defines a repository for managing all active <see cref="SceneObject"/> instances.
 	/// </summary>
 	public interface IAllSceneObjects
 	{
 		/// <summary>
-		/// Adds a <see cref="SceneObject"/> to the repository.
+		/// Adds a scene object to the collection.
 		/// </summary>
 		/// <param name="sceneObject">The scene object to add.</param>
-		/// <returns>True if the object was added successfully; otherwise, false.</returns>
+		/// <returns>True if the object was added, false otherwise.</returns>
 		bool Add(SceneObject sceneObject);
-
 		/// <summary>
-		/// Retrieves a <see cref="SceneObject"/> by its local ID.
+		/// Gets a scene object from the collection by its local ID.
 		/// </summary>
+		/// <param name="localID">The local ID of the scene object to get.</param>
+		/// <returns>The scene object, or null if it was not found.</returns>
+		/// Adds a <see cref="SceneObject"/> to the repository.
+		/// <returns>True if the object was added successfully; otherwise, false.</returns>
+
+		/// Retrieves a <see cref="SceneObject"/> by its local ID.
 		/// <param name="localID">The local ID of the object to retrieve.</param>
 		/// <returns>The <see cref="SceneObject"/> if found; otherwise, default.</returns>
 		SceneObject Get(uint localID);
 	}
 
 	/// <summary>
+	/// A collection of all scene objects.
 	/// Implements a thread-safe repository for managing all active <see cref="SceneObject"/> instances.
 	/// </summary>
 	public class AllSceneObjects : IAllSceneObjects
@@ -34,12 +41,14 @@ namespace CrystalFrost.UnityRendering
 		/// <summary>
 		/// Initializes a new instance of the <see cref="AllSceneObjects"/> class.
 		/// </summary>
+		/// <param name="log">A logger for logging messages.</param>
 		/// <param name="log">The logger for recording messages.</param>
 		public AllSceneObjects(ILogger<AllSceneObjects> log)
 		{
 			_log = log;
 		}
 
+		/// <inheritdoc/>
 		/// <summary>
 		/// Adds a <see cref="SceneObject"/> to the repository.
 		/// </summary>
@@ -52,6 +61,7 @@ namespace CrystalFrost.UnityRendering
 			return false;
 		}
 
+		/// <inheritdoc/>
 		/// <summary>
 		/// Retrieves a <see cref="SceneObject"/> by its local ID.
 		/// </summary>
